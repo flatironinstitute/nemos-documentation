@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>nemos.observation_models.NegativeBinomialObservations &#8212; nemos 0.2.10.dev654 documentation</title>
+    <title>nemos.observation_models.NegativeBinomialObservations &#8212; nemos 0.2.10.dev655 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=3a8d77cf"></script>
+    <script src="../../../_static/documentation_options.js?v=9ef5f3d6"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -143,8 +143,8 @@
       
     
     
-    <img src="../../../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev654 documentation - Home"/>
-    <img src="../../../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev654 documentation - Home"/>
+    <img src="../../../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev655 documentation - Home"/>
+    <img src="../../../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev655 documentation - Home"/>
   
   
 </a></div>
@@ -689,7 +689,9 @@ to set the default inverse link function. By default, the dispersion is learned 
 the coefficients, and the fitted value is stored in the model’s <code class="docutils literal notranslate"><span class="pre">dispersion_</span></code> attribute.
 Learning the dispersion makes the objective non-convex. To keep the objective convex, fix the
 dispersion through the model’s <code class="docutils literal notranslate"><span class="pre">fix_params</span></code> argument and select its value by cross-validation,
-for example with scikit-learn <a class="reference internal" href="../../../how_to_guide/plot_06_sklearn_pipeline_cv_demo.html#sklearn-how-to"><span class="std std-ref">GridSearchCV</span></a>.</p>
+for example with scikit-learn <a class="reference internal" href="../../../how_to_guide/plot_06_sklearn_pipeline_cv_demo.html#sklearn-how-to"><span class="std std-ref">GridSearchCV</span></a>. The dispersion is fitted
+by default, as in R’s <a class="reference external" href="https://www.rdocumentation.org/packages/MASS/topics/glm.nb">MASS::glm.nb</a>
+and in <a class="reference external" href="https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.html#statsmodels.discrete.discrete_model.NegativeBinomial" title="(in statsmodels 0.15.0 v0.15.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">statsmodels.discrete.discrete_model.NegativeBinomial</span></code></a>.</p>
 <p class="rubric">References</p>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="id4" role="doc-footnote">
