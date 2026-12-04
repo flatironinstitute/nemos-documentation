@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Observation Models &#8212; nemos 0.2.10.dev616 documentation</title>
+    <title>Observation Models &#8212; nemos 0.2.10.dev619 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e1433eed"></script>
+    <script src="../_static/documentation_options.js?v=09599d2f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev616 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev616 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev619 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev619 documentation - Home"/>
   
   
 </a></div>
@@ -565,10 +565,11 @@
 </div>
 <section class="tex2jax_ignore mathjax_ignore" id="observation-models">
 <span id="id1"></span><h1>Observation Models<a class="headerlink" href="#observation-models" title="Link to this heading">#</a></h1>
-<p>An <code class="docutils literal notranslate"><span class="pre">Observations</span></code> instance models one distribution of the <a class="reference external" href="https://en.wikipedia.org/wiki/Exponential_family">exponential family</a>. Given observations and a predicted mean it returns the statistics of that distribution.</p>
+<p>An <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations" title="nemos.observation_models.Observations"><code class="xref py py-class docutils literal notranslate"><span class="pre">Observations</span></code></a> instance models one distribution of the <a class="reference external" href="https://en.wikipedia.org/wiki/Exponential_family">exponential family</a>. Given observations and a predicted mean it returns the statistics of that distribution.</p>
 <img alt="An Observations instance takes the observations y and a predicted mean and scale, and returns the log-likelihood, the deviance, the pseudo-R2, an estimate of the scale, and samples drawn from the distribution it models." class="only-light" src="../_images/observation_model_scheme.svg" />
 <img alt="An Observations instance takes the observations y and a predicted mean and scale, and returns the log-likelihood, the deviance, the pseudo-R2, an estimate of the scale, and samples drawn from the distribution it models." class="only-dark" src="../_images/observation_model_scheme_dark.svg" />
-<p>Models such as <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM" title="nemos.glm.GLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLM</span></code></span></a> and <a class="reference internal" href="../api/generated/glm_hmm/nemos.glm_hmm.GLMHMM.html#nemos.glm_hmm.GLMHMM" title="nemos.glm_hmm.GLMHMM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLMHMM</span></code></span></a> store one such object as an attribute, and use it to define their loss function and to compute model statistics. This page describes the object itself, which is of interest if you are writing a model of your own, or if you want these statistics for a model you fit elsewhere.</p>
+<p>Models such as <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM" title="nemos.glm.GLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">GLM</span></code></a> and <a class="reference internal" href="../api/generated/glm_hmm/nemos.glm_hmm.GLMHMM.html#nemos.glm_hmm.GLMHMM" title="nemos.glm_hmm.GLMHMM"><code class="xref py py-class docutils literal notranslate"><span class="pre">GLMHMM</span></code></a> use it to define their loss function and to compute model statistics and store the object as an attribute, so you can access it directly.</p>
+<p>This page describes the object itself, which is of interest if you are writing a model of your own, or if you want these statistics for a model you fit elsewhere.</p>
 <nav class="contents local" id="contents">
 <ul class="simple">
 <li><p><a class="reference internal" href="#supported-noise-distributions" id="id2">Supported Noise Distributions</a></p></li>
@@ -616,23 +617,23 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.PoissonObservations.html#nemos.observation_models.PoissonObservations" title="nemos.observation_models.PoissonObservations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">PoissonObservations</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.PoissonObservations.html#nemos.observation_models.PoissonObservations" title="nemos.observation_models.PoissonObservations"><code class="xref py py-class docutils literal notranslate"><span class="pre">PoissonObservations</span></code></a></p></td>
 <td><p>spike counts</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.NegativeBinomialObservations.html#nemos.observation_models.NegativeBinomialObservations" title="nemos.observation_models.NegativeBinomialObservations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">NegativeBinomialObservations</span></code></span></a></p></td>
-<td><p>overdispersed counts</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.NegativeBinomialObservations.html#nemos.observation_models.NegativeBinomialObservations" title="nemos.observation_models.NegativeBinomialObservations"><code class="xref py py-class docutils literal notranslate"><span class="pre">NegativeBinomialObservations</span></code></a></p></td>
+<td><p><a class="reference external" href="https://en.wikipedia.org/wiki/Overdispersion">overdispersed</a> counts</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.GammaObservations.html#nemos.observation_models.GammaObservations" title="nemos.observation_models.GammaObservations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GammaObservations</span></code></span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.GammaObservations.html#nemos.observation_models.GammaObservations" title="nemos.observation_models.GammaObservations"><code class="xref py py-class docutils literal notranslate"><span class="pre">GammaObservations</span></code></a></p></td>
 <td><p>positive continuous, e.g. calcium traces</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.GaussianObservations.html#nemos.observation_models.GaussianObservations" title="nemos.observation_models.GaussianObservations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GaussianObservations</span></code></span></a></p></td>
-<td><p>unbounded continuous</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.GaussianObservations.html#nemos.observation_models.GaussianObservations" title="nemos.observation_models.GaussianObservations"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianObservations</span></code></a></p></td>
+<td><p>unbounded continuous, e.g. LFP</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.BernoulliObservations.html#nemos.observation_models.BernoulliObservations" title="nemos.observation_models.BernoulliObservations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">BernoulliObservations</span></code></span></a></p></td>
-<td><p>binary events</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.BernoulliObservations.html#nemos.observation_models.BernoulliObservations" title="nemos.observation_models.BernoulliObservations"><code class="xref py py-class docutils literal notranslate"><span class="pre">BernoulliObservations</span></code></a></p></td>
+<td><p>binary events, e.g. binary choices</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.CategoricalObservations.html#nemos.observation_models.CategoricalObservations" title="nemos.observation_models.CategoricalObservations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">CategoricalObservations</span></code></span></a></p></td>
-<td><p>one of <span class="math notranslate nohighlight">\(K\)</span> labels</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.CategoricalObservations.html#nemos.observation_models.CategoricalObservations" title="nemos.observation_models.CategoricalObservations"><code class="xref py py-class docutils literal notranslate"><span class="pre">CategoricalObservations</span></code></a></p></td>
+<td><p>one of <span class="math notranslate nohighlight">\(K\)</span> labels, e.g. a choice among <span class="math notranslate nohighlight">\(K\)</span> options</p></td>
 </tr>
 </tbody>
 </table>
@@ -642,7 +643,7 @@
 <h2><a class="toc-backref" href="#id3" role="doc-backlink">Usage</a><a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
 <section id="in-a-model">
 <h3><a class="toc-backref" href="#id4" role="doc-backlink">In a model</a><a class="headerlink" href="#in-a-model" title="Link to this heading">#</a></h3>
-<p>A model takes its observation model by name, or as an object. See <a class="reference internal" href="#obs-model-attributes"><span class="std std-ref">Observation models as model attributes</span></a>.</p>
+<p>A model takes its observation model by name, or as an object. See <a class="reference internal" href="#obs-model-attributes"><span class="std std-ref">Observation models as model attributes</span></a> for more details.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">nemos</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nmo</span>
@@ -1407,7 +1408,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function one...x7fc3a65d0b80&gt;</td>
+            <td class="value">&lt;function one...x7f68cb92cb80&gt;</td>
         </tr>
     
 
@@ -1724,7 +1725,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </section>
 <section id="on-its-own">
 <h3><a class="toc-backref" href="#id5" role="doc-backlink">On its own</a><a class="headerlink" href="#on-its-own" title="Link to this heading">#</a></h3>
-<p>The methods take the observations, a predicted mean, whatever model produced it, and the extra parameters of the family, if any (see <a class="reference internal" href="#obs-extra-params"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">extra_params</span></code></span></a>).</p>
+<p>Observations are initialized with no arguments. They then have a variety of <a class="reference internal" href="#obs-methods"><span class="std std-ref">useful methods</span></a>, which accept the observations, predictions, and the extra parameters of the family, if any (see <a class="reference internal" href="#obs-extra-params"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">extra_params</span></code></span></a> for more details).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gamma</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -1736,7 +1737,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(1.1091918, dtype=float32)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(1.1091954, dtype=float32)
 </pre></div>
 </div>
 </div>
@@ -1772,9 +1773,9 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'coef': Array([-1.5705435 , -0.03514205,  0.31990883,  1.5406054 ,  1.3396999 ,
-         0.53779805, -0.37103525, -0.80973023], dtype=float32),
- 'intercept': Array([0.9515643], dtype=float32)}
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'coef': Array([-1.5705428 , -0.03514382,  0.31990924,  1.540606  ,  1.3396993 ,
+         0.537801  , -0.3710373 , -0.80973023], dtype=float32),
+ 'intercept': Array([0.95156354], dtype=float32)}
 </pre></div>
 </div>
 </div>
@@ -1790,12 +1791,12 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 \[f(y; \theta, \phi) = h(y, \phi) \exp\left( a(\phi) \left[ y\theta - k(\theta) \right] \right),\]</div>
 <p>with <span class="math notranslate nohighlight">\(\theta\)</span> the canonical parameter, <span class="math notranslate nohighlight">\(k\)</span> the cumulant function, <span class="math notranslate nohighlight">\(\phi\)</span> the scale, and <span class="math notranslate nohighlight">\(h\)</span> the factor that normalizes the density.</p>
 <p>The first two moments of <span class="math notranslate nohighlight">\(Y\)</span> are both obtained by differentiating <span class="math notranslate nohighlight">\(k\)</span>. The mean is</p>
-<div class="math notranslate nohighlight">
-\[\mu = \mathbb{E}[Y] = k'(\theta),\]</div>
+<div class="math notranslate nohighlight" id="equation-obs-eq-mean">
+<span class="eqno">(1)<a class="headerlink" href="#equation-obs-eq-mean" title="Link to this equation">#</a></span>\[\mu = \mathbb{E}[Y] = k'(\theta),\]</div>
 <p>and the variance is</p>
 <div class="math notranslate nohighlight">
 \[\operatorname{var}(Y) = \frac{k''(\theta)}{a(\phi)}.\]</div>
-<p>The mean determines <span class="math notranslate nohighlight">\(\theta\)</span> through the first identity, so the variance can be expressed as a function of the mean alone, <span class="math notranslate nohighlight">\(\operatorname{var}(Y) = V(\mu)/a(\phi)\)</span>, with <span class="math notranslate nohighlight">\(V = k'' \circ (k')^{-1}\)</span> the variance function.</p>
+<p>The mean determines <span class="math notranslate nohighlight">\(\theta\)</span> through <a class="reference internal" href="#equation-obs-eq-mean">(1)</a>, so the variance can be expressed as a function of the mean alone, <span class="math notranslate nohighlight">\(\operatorname{var}(Y) = V(\mu)/a(\phi)\)</span>, with <span class="math notranslate nohighlight">\(V = k'' \circ (k')^{-1}\)</span> the variance function.</p>
 <p>Both identities follow from differentiating the integral of the density under the parameter; the argument is worked out in Chapter 3, “Properties of distributions in the exponential family”, of <a class="reference internal" href="#ref-dobson-barnett-2018">Dobson &amp; Barnett (2018)</a>.</p>
 </section>
 <section id="the-parametrization-used-here">
@@ -1808,7 +1809,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-info" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg></span><span class="sd-summary-text">Can <span class="math notranslate nohighlight">\(\mu = k'(\theta)\)</span> always be inverted?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">Yes, for every family here. Differentiating twice gives <span class="math notranslate nohighlight">\(k''(\theta) = a(\phi)\operatorname{var}(Y)\)</span>, which is positive wherever <span class="math notranslate nohighlight">\(a(\phi) &gt; 0\)</span> and <span class="math notranslate nohighlight">\(\operatorname{var}(Y) &gt; 0\)</span>. So <span class="math notranslate nohighlight">\(k'\)</span> is strictly increasing, and it maps the canonical parameter onto the range of <span class="math notranslate nohighlight">\(\mu\)</span> one to one.</p>
 </div>
-</details><p><span class="math notranslate nohighlight">\(\mu\)</span> and <span class="math notranslate nohighlight">\(\phi\)</span> have a different interpretation under each observation model:</p>
+</details><p>The mean, <span class="math notranslate nohighlight">\(\mu\)</span>, and scale, <span class="math notranslate nohighlight">\(\phi\)</span>, have a different interpretation under each observation model:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Distribution</p></th>
@@ -1855,7 +1856,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </section>
 <section id="the-log-likelihood-of-each-family">
 <h3><a class="toc-backref" href="#id10" role="doc-backlink">The log-likelihood of each family</a><a class="headerlink" href="#the-log-likelihood-of-each-family" title="Link to this heading">#</a></h3>
-<p>Every panel below gives the log-likelihood of a single observation and states what <code class="docutils literal notranslate"><span class="pre">predicted_rate</span></code> is.</p>
+<p>The following defines the log-likelihood <span class="math notranslate nohighlight">\(\ell\)</span> of a single observation <span class="math notranslate nohighlight">\(y\)</span> and the <code class="docutils literal notranslate"><span class="pre">predicted_rate</span></code> in terms of the model parameters.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
@@ -1905,7 +1906,7 @@ Categorical</label><div class="sd-tab-content docutils" id="sd-tab-item-5-conten
 </div>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" id="nb-dispersion-not-scale">
 <summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
-<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-info" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg></span><span class="sd-summary-text">Why the Negative Binomial dispersion is not a scale</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-info" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg></span><span class="sd-summary-text">Why the Negative Binomial’s dispersion does not equal the scale</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">The Negative Binomial variance is <span class="math notranslate nohighlight">\(\mu + \mu^2/r\)</span>, with <span class="math notranslate nohighlight">\(r\)</span> the shape, the reciprocal of the dispersion. A scale would have to let the variance be written as <span class="math notranslate nohighlight">\(V(\mu)/a(r)\)</span>, with one variance function <span class="math notranslate nohighlight">\(V\)</span> shared by every <span class="math notranslate nohighlight">\(r\)</span>. That cannot be done here, so unless <span class="math notranslate nohighlight">\(r\)</span> is fixed the Negative Binomial does not conform to the exponential family.</p>
 </div>
 </details></section>
@@ -1932,11 +1933,12 @@ GammaObservations()
 </div>
 </div>
 </div>
-<p>The Negative Binomial <code class="docutils literal notranslate"><span class="pre">dispersion</span></code> is an argument of the methods, like the Gamma <code class="docutils literal notranslate"><span class="pre">scale</span></code>. The variance of the distribution is <span class="math notranslate nohighlight">\(\mu + \text{dispersion} \cdot \mu^2\)</span>: a larger <code class="docutils literal notranslate"><span class="pre">dispersion</span></code> means counts more overdispersed relative to a Poisson of the same mean, and a <code class="docutils literal notranslate"><span class="pre">dispersion</span></code> approaching zero recovers the Poisson.</p>
 </section>
 <section id="obs-methods">
 <span id="methods"></span><h2><a class="toc-backref" href="#id12" role="doc-backlink">Methods</a><a class="headerlink" href="#obs-methods" title="Link to this heading">#</a></h2>
-<p>The examples below use a small Gamma dataset and the mean predicted by a GLM fit to it.</p>
+<p>All <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations" title="nemos.observation_models.Observations"><code class="xref py py-class docutils literal notranslate"><span class="pre">Observations</span></code></a> instance methods accept the <code class="docutils literal notranslate"><span class="pre">predicted_rate</span></code> and any additional parameters (e.g., Negative Binomial’s <code class="docutils literal notranslate"><span class="pre">dispersion</span></code>, Gamma’s <code class="docutils literal notranslate"><span class="pre">scale</span></code>) as inputs.</p>
+<p>The variance of the Negative Binomial is <span class="math notranslate nohighlight">\(\mu + \text{dispersion} \cdot \mu^2\)</span>: a larger <code class="docutils literal notranslate"><span class="pre">dispersion</span></code> means counts more overdispersed relative to a Poisson of the same mean, and a <code class="docutils literal notranslate"><span class="pre">dispersion</span></code> approaching zero recovers the Poisson.</p>
+<p>The following examples use a small Gamma dataset and the mean predicted by a GLM fit to it.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gamma</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -1949,7 +1951,8 @@ GammaObservations()
 </div>
 <section id="log-likelihood">
 <h3><a class="toc-backref" href="#id13" role="doc-backlink">Log-likelihood</a><a class="headerlink" href="#log-likelihood" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.log_likelihood" title="nemos.observation_models.Observations.log_likelihood"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code></span></a> computes the mean log-likelihood of the observations given the predicted mean and the scale. Observations and mean have the same shape, one entry per sample.</p>
+<p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.log_likelihood" title="nemos.observation_models.Observations.log_likelihood"><code class="xref py py-meth docutils literal notranslate"><span class="pre">log_likelihood()</span></code></a> computes the mean log-likelihood of the observations given the predicted mean and the scale: the higher this value, the more probable the observations and thus the better the prediction.</p>
+<p>Observations and mean have the same shape, one entry per sample.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gamma</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">predicted_rate</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
@@ -1957,12 +1960,12 @@ GammaObservations()
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(-0.5258373, dtype=float32)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(-0.52583736, dtype=float32)
 </pre></div>
 </div>
 </div>
 </div>
-<p>The per-sample values are passed through <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores</span></code>, which can be any function and defaults to the mean. For the total log-likelihood,</p>
+<p>By default, the per-sample values are averaged together. How these values are aggregated is determined by the <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores</span></code> argument, which can be any function. For the total log-likelihood,</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
@@ -1974,7 +1977,7 @@ GammaObservations()
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(-262.91864, dtype=float32)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(-262.91867, dtype=float32)
 </pre></div>
 </div>
 </div>
@@ -1995,7 +1998,7 @@ GammaObservations()
 </div>
 </div>
 </div>
-<p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.likelihood" title="nemos.observation_models.Observations.likelihood"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">likelihood</span></code></span></a> is the exponential of the same quantity.</p>
+<p>The <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.likelihood" title="nemos.observation_models.Observations.likelihood"><code class="xref py py-meth docutils literal notranslate"><span class="pre">likelihood()</span></code></a> method returns the exponential of the same quantity, and accepts the same arguments.</p>
 <div class="note admonition">
 <p class="admonition-title">Objective function</p>
 <p>A model objective is minimized, so what a model optimizes is the negative log-likelihood. The full log-likelihood usually includes normalization terms that do not depend on the parameters, and dropping them does not move the minimum. Models therefore optimize the private <code class="docutils literal notranslate"><span class="pre">_negative_log_likelihood</span></code>, which computes the parameter-dependent part alone.</p>
@@ -2003,7 +2006,7 @@ GammaObservations()
 </section>
 <section id="scale-estimation">
 <h3><a class="toc-backref" href="#id14" role="doc-backlink">Scale estimation</a><a class="headerlink" href="#scale-estimation" title="Link to this heading">#</a></h3>
-<p>The scale <span class="math notranslate nohighlight">\(\phi\)</span> sets the variance left over once the mean is fixed. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.estimate_scale" title="nemos.observation_models.Observations.estimate_scale"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">estimate_scale</span></code></span></a> estimates it from the residuals, correcting for the number of parameters in the model.</p>
+<p>The scale <span class="math notranslate nohighlight">\(\phi\)</span> sets the variance left over once the mean is fixed. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.estimate_scale" title="nemos.observation_models.Observations.estimate_scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_scale()</span></code></a> estimates it from the residuals, correcting for the number of parameters in the model.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># the parameters free to vary in the model:</span>
@@ -2018,7 +2021,7 @@ GammaObservations()
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(3.3568335, dtype=float32)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(3.3569577, dtype=float32)
 </pre></div>
 </div>
 </div>
@@ -2036,11 +2039,12 @@ GammaObservations()
 </div>
 </div>
 </div>
-<p>The Bernoulli, the Categorical and the Negative Binomial behave the same way, and the Gaussian is estimated like the Gamma. <code class="docutils literal notranslate"><span class="pre">estimate_scale</span></code> does not estimate the Negative Binomial <code class="docutils literal notranslate"><span class="pre">dispersion</span></code>, which is not a scale (see <a class="reference internal" href="#nb-dispersion-not-scale"><span class="std std-ref">Why the Negative Binomial dispersion is not a scale</span></a>): a GLM fits it jointly with the mean, see <a class="reference internal" href="models/glm/single_neuron.html#glm-nb-dispersion"><span class="std std-ref">Negative Binomial dispersion</span></a>.</p>
+<p>The Bernoulli, the Categorical and the Negative Binomial behave the same way, and the Gaussian is estimated like the Gamma. <code class="docutils literal notranslate"><span class="pre">estimate_scale</span></code> does not estimate the Negative Binomial <code class="docutils literal notranslate"><span class="pre">dispersion</span></code>, which is not a scale (see <a class="reference internal" href="#nb-dispersion-not-scale"><span class="std std-ref">Why the Negative Binomial’s dispersion does not equal the scale</span></a>): a GLM fits it jointly with the mean, see <a class="reference internal" href="models/glm/single_neuron.html#glm-nb-dispersion"><span class="std std-ref">Negative Binomial dispersion</span></a>.</p>
 </section>
 <section id="sampling">
 <h3><a class="toc-backref" href="#id15" role="doc-backlink">Sampling</a><a class="headerlink" href="#sampling" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.sample_generator" title="nemos.observation_models.Observations.sample_generator"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">sample_generator</span></code></span></a> draws from the distribution at a given mean. It takes a <a class="reference external" href="https://docs.jax.dev/en/latest/random-numbers.html">JAX random key</a>, so the same key and the same rate always give the same draw.</p>
+<p><a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.sample_generator" title="nemos.observation_models.Observations.sample_generator"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sample_generator()</span></code></a> draws from the distribution at a given mean. It takes a <a class="reference external" href="https://docs.jax.dev/en/latest/random-numbers.html">JAX random key</a>, so the same key and the same rate always give the same draw.</p>
+<p>These samples can be understood as potential simulated observations. For example, the following can be interpreted as potential observed calcium fluorescences with the given mean:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
@@ -2050,9 +2054,9 @@ GammaObservations()
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array([1.0564847e-01, 1.8258454e-01, 3.0428562e-01, 1.9767977e+00,
-       2.3509140e-01, 3.7664570e-14, 5.5571336e-02, 3.4548667e-01,
-       1.9117634e-01, 1.4415771e-01], dtype=float32)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array([1.05649844e-01, 1.82583421e-01, 3.04290861e-01, 1.97679770e+00,
+       2.35088751e-01, 3.75851389e-14, 5.55613637e-02, 3.45491618e-01,
+       1.91156626e-01, 1.44158602e-01], dtype=float32)
 </pre></div>
 </div>
 </div>
@@ -2060,10 +2064,10 @@ GammaObservations()
 </section>
 <section id="deviance">
 <h3><a class="toc-backref" href="#id16" role="doc-backlink">Deviance</a><a class="headerlink" href="#deviance" title="Link to this heading">#</a></h3>
-<p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Deviance_(statistics)">deviance</a> measures how far the model is from a saturated model, one that fits every observation exactly:</p>
+<p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Deviance_(statistics)">deviance</a> measures how far the model is from a perfect (or “saturated”) model, one that fits every observation exactly:</p>
 <div class="math notranslate nohighlight">
 \[D(y, \hat{\mu}) = 2 \left[ \log p(y \mid y) - \log p(y \mid \hat{\mu}) \right].\]</div>
-<p>It is zero for a perfect fit and grows as the fit worsens, which makes it the natural residual for a non-Gaussian family: for the Gaussian it reduces to the sum of squared residuals. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.deviance" title="nemos.observation_models.Observations.deviance"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">deviance</span></code></span></a> returns one value per sample.</p>
+<p>It is zero for a perfect fit and grows as the fit worsens, which makes it the natural residual for a non-Gaussian family: for the Gaussian it reduces to the sum of squared residuals. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.deviance" title="nemos.observation_models.Observations.deviance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">deviance()</span></code></a> returns one value per sample.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">deviance</span> <span class="o">=</span> <span class="n">gamma</span><span class="o">.</span><span class="n">deviance</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">predicted_rate</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
@@ -2075,7 +2079,7 @@ GammaObservations()
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(500,)
-3256.278
+3256.2788
 </pre></div>
 </div>
 </div>
@@ -2083,7 +2087,7 @@ GammaObservations()
 </section>
 <section id="pseudo-r2">
 <span id="pseudo-r-2"></span><h3><a class="toc-backref" href="#id17" role="doc-backlink">Pseudo-<span class="math notranslate nohighlight">\(R^2\)</span></a><a class="headerlink" href="#pseudo-r2" title="Link to this heading">#</a></h3>
-<p>The log-likelihood is unbounded, so its magnitude is not informative on its own. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.pseudo_r2" title="nemos.observation_models.Observations.pseudo_r2"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">pseudo_r2</span></code></span></a> compares the model to a null model that predicts the mean of <code class="docutils literal notranslate"><span class="pre">y</span></code> for every sample, giving a number close to 1 for a good fit and close to 0 for a model no better than the null.</p>
+<p>The log-likelihood is unbounded, so its magnitude is not informative on its own. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.pseudo_r2" title="nemos.observation_models.Observations.pseudo_r2"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pseudo_r2()</span></code></a> compares the model to a null model that predicts the mean of <code class="docutils literal notranslate"><span class="pre">y</span></code> for every sample, giving a number close to 1 for a good fit and close to 0 for a model no better than the null.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mcfadden</span> <span class="o">=</span> <span class="n">gamma</span><span class="o">.</span><span class="n">pseudo_r2</span><span class="p">(</span>
@@ -2096,7 +2100,7 @@ GammaObservations()
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.4040212 0.0941899
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.40402114 0.0941897
 </pre></div>
 </div>
 </div>
@@ -2121,7 +2125,7 @@ GammaObservations()
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ExtraParam(range=(0, inf), default=1.0, map_from=&lt;function exp at 0x7fc3a65d1940&gt;, map_to=&lt;PjitFunction of &lt;function log at 0x7fc3cce08900&gt;&gt;, separable=False)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ExtraParam(range=(0, inf), default=1.0, map_from=&lt;function exp at 0x7f68cb92d940&gt;, map_to=&lt;PjitFunction of &lt;function log at 0x7f68f1ed8a40&gt;&gt;, separable=False)
 </pre></div>
 </div>
 </div>
@@ -2173,7 +2177,7 @@ NegativeBinomial:  ['exp']
 </div>
 </div>
 </div>
-<p>The Poisson keeps convexity with either one. The Negative Binomial, for a fixed <code class="docutils literal notranslate"><span class="pre">dispersion</span></code>, keeps it only with <code class="docutils literal notranslate"><span class="pre">exp</span></code>, and <code class="docutils literal notranslate"><span class="pre">softplus</span></code> loses it.</p>
+<p>The Poisson keeps convexity with either <code class="docutils literal notranslate"><span class="pre">exp</span></code> or <code class="docutils literal notranslate"><span class="pre">softplus</span></code>. The Negative Binomial, for a fixed <code class="docutils literal notranslate"><span class="pre">dispersion</span></code>, keeps it only with <code class="docutils literal notranslate"><span class="pre">exp</span></code>, and thus you should not use it with the <code class="docutils literal notranslate"><span class="pre">softplus</span></code> function.</p>
 </section>
 </section>
 <section id="obs-model-attributes">

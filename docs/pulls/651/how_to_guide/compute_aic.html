@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compute the AIC &#8212; nemos 0.2.10.dev616 documentation</title>
+    <title>Compute the AIC &#8212; nemos 0.2.10.dev619 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e1433eed"></script>
+    <script src="../_static/documentation_options.js?v=09599d2f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev616 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev616 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev619 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev619 documentation - Home"/>
   
   
 </a></div>
@@ -555,11 +555,15 @@
 </div>
 <section class="tex2jax_ignore mathjax_ignore" id="compute-aic">
 <span id="compute-the-aic"></span><h1>Compute the AIC<a class="headerlink" href="#compute-aic" title="Link to this heading">#</a></h1>
-<p>Adding predictors can only raise the log-likelihood, so a comparison between fits of different size must account for the number of parameters. Akaike’s information criterion penalizes the log-likelihood by two nats per parameter,</p>
+<p>Adding predictors can only raise the log-likelihood, so a comparison between fits of different size must account for the number of parameters. Akaike’s information criterion penalizes the log-likelihood by two <a class="reference external" href="https://en.wikipedia.org/wiki/Nat_(unit)">nats</a> per parameter,</p>
 <div class="math notranslate nohighlight">
 \[\text{AIC} = -2\mathcal{L} + 2k,\]</div>
 <p>with <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> the total log-likelihood and <span class="math notranslate nohighlight">\(k\)</span> the number of parameters the fit estimates. Among models compared on the same observations, the one with the lowest AIC is preferred.</p>
-<p>An exponential-family distribution is specified by its mean and, for some families, by a scale: for example, the Gamma and the Gaussian have one, while the Poisson, the Bernoulli and the Categorical fix it at 1. A GLM estimates the mean through the coefficients and the intercept, and the scale afterwards, from the residuals of the fitted mean. Both count as model parameters when computing <span class="math notranslate nohighlight">\(k\)</span>.</p>
+<p>For computing <span class="math notranslate nohighlight">\(k\)</span>, we should include parameters from both the model and the observation model:</p>
+<ul class="simple">
+<li><p>A GLM estimates the mean through the coefficients and the intercept.</p></li>
+<li><p>NeMoS’s observation models are all exponential-family distributions, which are specified by their mean and, for some families, by a scale: for example, the Gamma and the Gaussian have one, while the Poisson, the Bernoulli and the Categorical do not. For those observation models with a scale, the GLM fits it afterwards, from the residuals of the fitted mean.</p></li>
+</ul>
 <p>Each example below computes the log-likelihood twice, once from the <a class="reference internal" href="../user_guide/observation_models.html"><span class="std std-doc">observation model</span></a> and once from the model. The first route is pedagogical: it spells out every step, including the scale estimation that a fit performs internally.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -573,7 +577,7 @@
 </div>
 <section id="poisson-glm">
 <h2>Poisson GLM<a class="headerlink" href="#poisson-glm" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM.score" title="nemos.glm.GLM.score"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">score</span></code></span></a> and <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.log_likelihood" title="nemos.observation_models.Observations.log_likelihood"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code></span></a> reduce the per-sample log-likelihoods with <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores</span></code>, which defaults to their mean. The AIC is defined on the total, so pass <code class="docutils literal notranslate"><span class="pre">jnp.sum</span></code>.</p>
+<p>The AIC is defined on the total log-likelihood, but by default, <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM.score" title="nemos.glm.GLM.score"><code class="xref py py-meth docutils literal notranslate"><span class="pre">score()</span></code></a> and <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.log_likelihood" title="nemos.observation_models.Observations.log_likelihood"><code class="xref py py-meth docutils literal notranslate"><span class="pre">log_likelihood()</span></code></a> reduce the per-sample log-likelihoods with the mean. To get the value we need, pass <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores=jnp.sum</span></code>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_poisson</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -613,7 +617,7 @@ model.score: -1034.2773
 </section>
 <section id="gamma-glm">
 <h2>Gamma GLM<a class="headerlink" href="#gamma-glm" title="Link to this heading">#</a></h2>
-<p>The Gamma estimates its scale from the residuals of the fitted mean, so it is a parameter of its own and <span class="math notranslate nohighlight">\(k\)</span> gains one. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.estimate_scale" title="nemos.observation_models.Observations.estimate_scale"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">estimate_scale</span></code></span></a> is the call the fit makes internally: it takes the residual degrees of freedom, the number of samples minus the number of mean parameters, and returns the same value as <code class="docutils literal notranslate"><span class="pre">scale_</span></code>.</p>
+<p>The Gamma estimates its scale from the residuals of the fitted mean, so it is a parameter of its own and <span class="math notranslate nohighlight">\(k\)</span> gains one. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.estimate_scale" title="nemos.observation_models.Observations.estimate_scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_scale()</span></code></a> is the call the fit makes internally: it takes the residual degrees of freedom, the number of samples minus the number of mean parameters, and returns the same value as <code class="docutils literal notranslate"><span class="pre">scale_</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gamma</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -631,13 +635,13 @@ model.score: -1034.2773
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>estimate_scale: 3.3568335
-model.scale_: [3.3568335]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>estimate_scale: 3.3569577
+model.scale_: [3.3569577]
 </pre></div>
 </div>
 </div>
 </div>
-<p>The scale enters the log-likelihood, so it has to be passed explicitly when scoring from the observation model.</p>
+<p>The scale enters the log-likelihood, so it has to be passed explicitly when scoring from the observation model. As for the Poisson, pass <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores=jnp.sum</span></code> to get the total.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ll</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span> <span class="n">aggregate_sample_scores</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">)</span>
@@ -648,8 +652,10 @@ model.scale_: [3.3568335]
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>observation model: 554.5959
-model.score: 554.5959
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>observation model: 554.59766
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>model.score: 554.59766
 </pre></div>
 </div>
 </div>
@@ -664,7 +670,7 @@ model.score: 554.5959
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AIC: -1089.1918
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AIC: -1089.1953
 </pre></div>
 </div>
 </div>
@@ -672,7 +678,7 @@ model.score: 554.5959
 </section>
 <section id="categorical-glm">
 <h2>Categorical GLM<a class="headerlink" href="#categorical-glm" title="Link to this heading">#</a></h2>
-<p>The <a class="reference internal" href="../api/generated/glm/nemos.glm.ClassifierGLM.html#nemos.glm.ClassifierGLM" title="nemos.glm.ClassifierGLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">ClassifierGLM</span></code></span></a> predicts one probability per class, so its parameters form a <code class="docutils literal notranslate"><span class="pre">(n_features,</span> <span class="pre">n_classes)</span></code> matrix. The observation model takes the observations one-hot encoded and the rate as log-probabilities, which is what <a class="reference internal" href="../api/generated/glm/nemos.glm.ClassifierGLM.html#nemos.glm.ClassifierGLM.predict_proba" title="nemos.glm.ClassifierGLM.predict_proba"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">predict_proba</span></code></span></a> returns by default.</p>
+<p>The <a class="reference internal" href="../api/generated/glm/nemos.glm.ClassifierGLM.html#nemos.glm.ClassifierGLM" title="nemos.glm.ClassifierGLM"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClassifierGLM</span></code></a> predicts one probability per class, so its parameters form a <code class="docutils literal notranslate"><span class="pre">(n_features,</span> <span class="pre">n_classes)</span></code> matrix. The observation model takes the observations one-hot encoded and the rate as log-probabilities, which is what <a class="reference internal" href="../api/generated/glm/nemos.glm.ClassifierGLM.html#nemos.glm.ClassifierGLM.predict_proba" title="nemos.glm.ClassifierGLM.predict_proba"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict_proba()</span></code></a> returns by default. As for the Poisson, pass <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores=jnp.sum</span></code> to get the total.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_categorical</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">n_classes</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>

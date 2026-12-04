@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compute the Log-Likelihood in Bits per Spike &#8212; nemos 0.2.10.dev616 documentation</title>
+    <title>Compute the Log-Likelihood in Bits per Spike &#8212; nemos 0.2.10.dev619 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e1433eed"></script>
+    <script src="../_static/documentation_options.js?v=09599d2f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev616 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev616 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev619 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev619 documentation - Home"/>
   
   
 </a></div>
@@ -558,7 +558,7 @@
 <p>Bits per spike rescales the log-likelihood gain of a model over the <a class="reference internal" href="null_model_log_likelihood.html"><span class="std std-doc">null model</span></a> by the number of spikes, giving a quantity that is comparable across neurons and recordings:</p>
 <div class="math notranslate nohighlight">
 \[\text{bits/spike} = \frac{\mathcal{L}_{\text{model}} - \mathcal{L}_{\text{null}}}{N_{\text{spikes}} \log 2},\]</div>
-<p>where both log-likelihoods are summed over all samples, and the <span class="math notranslate nohighlight">\(\log 2\)</span> converts nats to bits.</p>
+<p>where both log-likelihoods are summed over all samples, and the <span class="math notranslate nohighlight">\(\log 2\)</span> converts <a class="reference external" href="https://en.wikipedia.org/wiki/Nat_(unit)">nats</a> to bits.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
@@ -572,7 +572,7 @@
 </div>
 </div>
 </div>
-<p><a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM.score" title="nemos.glm.GLM.score"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">score</span></code></span></a> gives the first term. The second one is scored by the observation model, since no model predicts the null rate. Both take <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores=jnp.sum</span></code>, so they are totals rather than per-sample averages.</p>
+<p>Calling the <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM.score" title="nemos.glm.GLM.score"><code class="xref py py-meth docutils literal notranslate"><span class="pre">score()</span></code></a> on a fit model gives <span class="math notranslate nohighlight">\(\mathcal{L}_{\text{model}}\)</span>, while <span class="math notranslate nohighlight">\(\mathcal{L}_{\text{null}}\)</span> can be computed directly by the observation model by constructing a prediction matrix that has the mean firing rate everywhere (see <a class="reference internal" href="null_model_log_likelihood.html#null-model-log-likelihood"><span class="std std-ref">Compute the Null-Model Log-Likelihood</span></a> for details). Both take <code class="docutils literal notranslate"><span class="pre">aggregate_sample_scores=jnp.sum</span></code>, so they are totals rather than per-sample averages.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ll_model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">aggregate_sample_scores</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">)</span>

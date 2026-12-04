@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compute the Null-Model Log-Likelihood &#8212; nemos 0.2.10.dev616 documentation</title>
+    <title>Compute the Null-Model Log-Likelihood &#8212; nemos 0.2.10.dev619 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e1433eed"></script>
+    <script src="../_static/documentation_options.js?v=09599d2f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev616 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev616 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev619 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev619 documentation - Home"/>
   
   
 </a></div>
@@ -556,7 +556,7 @@
 <section class="tex2jax_ignore mathjax_ignore" id="null-model-log-likelihood">
 <span id="compute-the-null-model-log-likelihood"></span><h1>Compute the Null-Model Log-Likelihood<a class="headerlink" href="#null-model-log-likelihood" title="Link to this heading">#</a></h1>
 <p>The null model predicts the same rate at every time point, the mean of the observations. It serves as a minimal baseline: a common question is how much better a model does than the mean rate, and that is what the <a class="reference internal" href="../user_guide/observation_models.html#pseudo-r2"><span class="std std-ref">pseudo-<span class="math notranslate nohighlight">\(R^2\)</span></span></a> and the <a class="reference internal" href="log_likelihood_bits_per_spike.html"><span class="std std-doc">bits per spike</span></a> measure.</p>
-<p>Nothing has to be fitted to get it: an <a class="reference internal" href="../user_guide/observation_models.html"><span class="std std-doc">observation model</span></a> scores any rate you hand it, so the null-model log-likelihood is one call on a constant array.</p>
+<p>Nothing has to be fitted to get it: an <a class="reference internal" href="../user_guide/observation_models.html"><span class="std std-doc">observation model</span></a> scores any rate you hand it, so the null-model log-likelihood is one call on a constant array filled with the mean firing rate.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
@@ -578,7 +578,7 @@
 </div>
 </div>
 </div>
-<p>and <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.log_likelihood" title="nemos.observation_models.Observations.log_likelihood"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code></span></a> evaluates it like any other rate.</p>
+<p>and <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.log_likelihood" title="nemos.observation_models.Observations.log_likelihood"><code class="xref py py-meth docutils literal notranslate"><span class="pre">log_likelihood()</span></code></a> evaluates it like any other rate.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ll_null</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">null_rate</span><span class="p">)</span>
@@ -593,9 +593,9 @@
 </div>
 </div>
 </div>
-<section id="several-neurons">
-<h2>Several neurons<a class="headerlink" href="#several-neurons" title="Link to this heading">#</a></h2>
-<p>Each neuron gets its own mean, so take the mean along the sample axis and broadcast it back.</p>
+<section id="multiple-neurons">
+<h2>Multiple neurons<a class="headerlink" href="#multiple-neurons" title="Link to this heading">#</a></h2>
+<p>When working with multiple neurons, we can give each neuron its own mean, by constructing a matrix that has a different value in each column. To do so, take the mean along the sample axis and broadcast it back to the shape of <code class="docutils literal notranslate"><span class="pre">y_pop</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">y_pop</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_poisson</span><span class="p">(</span><span class="n">n_neurons</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -615,7 +615,7 @@
 </section>
 <section id="families-with-a-free-scale">
 <h2>Families with a free scale<a class="headerlink" href="#families-with-a-free-scale" title="Link to this heading">#</a></h2>
-<p>The Poisson and the Bernoulli have a fixed scale, but the Gamma and the Gaussian estimate one, and the null model has its own: it is estimated on the null rate, with <span class="math notranslate nohighlight">\(n - 1\)</span> residual degrees of freedom, and passed to <code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>.</p>
+<p>The Poisson and the Bernoulli have a fixed scale, but the Gamma and the Gaussian estimate one. Thus, when computing the null model log-likelihood for these Observations classes, we must also specify a scale: it is estimated on the null rate, with <span class="math notranslate nohighlight">\(n - 1\)</span> residual degrees of freedom, and passed to <code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">y_gamma</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gamma</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -688,7 +688,7 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-neurons">Several neurons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-neurons">Multiple neurons</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#families-with-a-free-scale">Families with a free scale</a></li>
 </ul>
   </nav></div>
