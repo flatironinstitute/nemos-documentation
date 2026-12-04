@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compute the Null-Model Log-Likelihood &#8212; nemos 0.2.10.dev619 documentation</title>
+    <title>Compute the Null-Model Log-Likelihood &#8212; nemos 0.2.10.dev621 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/code-tabs.css?v=1bc26e2f" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8ed43af3" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c82f3f02" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=09599d2f"></script>
+    <script src="../_static/documentation_options.js?v=879adeec"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev619 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev619 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev621 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev621 documentation - Home"/>
   
   
 </a></div>
@@ -613,9 +613,9 @@
 </div>
 </div>
 </section>
-<section id="families-with-a-free-scale">
-<h2>Families with a free scale<a class="headerlink" href="#families-with-a-free-scale" title="Link to this heading">#</a></h2>
-<p>The Poisson and the Bernoulli have a fixed scale, but the Gamma and the Gaussian estimate one. Thus, when computing the null model log-likelihood for these Observations classes, we must also specify a scale: it is estimated on the null rate, with <span class="math notranslate nohighlight">\(n - 1\)</span> residual degrees of freedom, and passed to <code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>.</p>
+<section id="families-with-an-extra-parameter">
+<h2>Families with an extra parameter<a class="headerlink" href="#families-with-an-extra-parameter" title="Link to this heading">#</a></h2>
+<p>The Poisson and the Bernoulli have no extra parameter, but the Gamma and the Gaussian have a scale. When computing the null-model log-likelihood for these, the scale must be passed too: it is estimated on the null rate, with <span class="math notranslate nohighlight">\(n - 1\)</span> residual degrees of freedom, and passed to <code class="docutils literal notranslate"><span class="pre">log_likelihood</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">y_gamma</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gamma</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -689,7 +689,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-neurons">Multiple neurons</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#families-with-a-free-scale">Families with a free scale</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#families-with-an-extra-parameter">Families with an extra parameter</a></li>
 </ul>
   </nav></div>
 
