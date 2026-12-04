@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nemos.glm.glm &#8212; nemos 0.2.10.dev574 documentation</title>
+    <title>nemos.glm.glm &#8212; nemos 0.2.10.dev582 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=616d09ac"></script>
+    <script src="../../../_static/documentation_options.js?v=7b1ea447"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -138,8 +138,8 @@
       
     
     
-    <img src="../../../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev574 documentation - Home"/>
-    <img src="../../../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev574 documentation - Home"/>
+    <img src="../../../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev582 documentation - Home"/>
+    <img src="../../../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev582 documentation - Home"/>
   
   
 </a></div>
@@ -1038,6 +1038,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">solver_state_</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">dof_resid_</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">aux_</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stochastic_fit_summary_</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_solver</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 
@@ -1241,8 +1242,8 @@
             <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_observation_model</span><span class="o">.</span><span class="n">extra_params</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
         <span class="p">)</span>
 
+        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_observation_class</span><span class="p">(</span><span class="n">observation</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_observation_model</span> <span class="o">=</span> <span class="n">observation</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_validate_observation_class</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observation_model</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_invalidate_solver</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_validator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validator</span><span class="o">.</span><span class="n">with_observation_model</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_observation_model</span>
@@ -2578,7 +2579,7 @@
         <span class="c1"># initialize saving dictionary</span>
         <span class="n">fit_attrs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_fit_state</span><span class="p">()</span>
         <span class="n">fit_attrs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"solver_state_"</span><span class="p">)</span>
-        <span class="n">fit_attrs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"stochastic_fit_summary_"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">fit_attrs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"stochastic_fit_summary_"</span><span class="p">)</span>
         <span class="n">string_attrs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"inverse_link_function"</span><span class="p">]</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_save_params</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">fit_attrs</span><span class="p">,</span> <span class="n">string_attrs</span><span class="p">)</span></div>

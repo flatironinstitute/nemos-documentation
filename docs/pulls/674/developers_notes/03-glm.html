@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>The glm Module &#8212; nemos 0.2.10.dev574 documentation</title>
+    <title>The glm Module &#8212; nemos 0.2.10.dev582 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=616d09ac"></script>
+    <script src="../_static/documentation_options.js?v=7b1ea447"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -143,8 +143,8 @@
       
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev574 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev574 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev582 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev582 documentation - Home"/>
   
   
 </a></div>
@@ -589,7 +589,7 @@
 <section id="attributes">
 <h3>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">observation_model</span></code></strong>: Property that represents the GLM observation model, which is an object of the <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations" title="nemos.observation_models.Observations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">nemos.observation_models.Observations</span></code></span></a> type. This model determines the log-likelihood and the emission probability mechanism for the <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM" title="nemos.glm.GLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLM</span></code></span></a>. <code class="docutils literal notranslate"><span class="pre">_observation_model</span></code> and <code class="docutils literal notranslate"><span class="pre">_inverse_link_function</span></code> <strong>must</strong> be written only by their property setters. Setting an observation model of a different type, or any inverse link, <strong>must</strong> reset every fit attribute to <code class="docutils literal notranslate"><span class="pre">None</span></code> (<code class="docutils literal notranslate"><span class="pre">_invalidate_fit_state</span></code>) and invalidate the solver.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">observation_model</span></code></strong>: Property that represents the GLM observation model, which is an object of the <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations" title="nemos.observation_models.Observations"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">nemos.observation_models.Observations</span></code></span></a> type. This model determines the log-likelihood and the emission probability mechanism for the <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM" title="nemos.glm.GLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLM</span></code></span></a>. <code class="docutils literal notranslate"><span class="pre">_observation_model</span></code> and <code class="docutils literal notranslate"><span class="pre">_inverse_link_function</span></code> <strong>must</strong> be written only by their property setters. Setting an observation model of a different type, or any inverse link, <strong>must</strong> reset every fit attribute to <code class="docutils literal notranslate"><span class="pre">None</span></code> (<code class="docutils literal notranslate"><span class="pre">_invalidate_fit_state</span></code>) and invalidate the solver. Every fit attribute <strong>must</strong> be declared as <code class="docutils literal notranslate"><span class="pre">None</span></code> in <code class="docutils literal notranslate"><span class="pre">__init__</span></code>, so that any public fitting method leaves the same set of fit-attribute names as a new instance.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">coef_</span></code></strong>: Stores the solution for spike basis coefficients as <code class="docutils literal notranslate"><span class="pre">jax.ndarray</span></code> after the fitting process. It is initialized as <code class="docutils literal notranslate"><span class="pre">None</span></code> during class instantiation.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">intercept_</span></code></strong>: Stores the bias terms’ solutions as <code class="docutils literal notranslate"><span class="pre">jax.ndarray</span></code> after the fitting process. It is initialized as <code class="docutils literal notranslate"><span class="pre">None</span></code> during class instantiation.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">dof_resid_</span></code></strong>: The degrees of freedom of the model’s residual. this quantity is used to estimate the scale parameter, see below, and compute frequentist confidence intervals.</p></li>
