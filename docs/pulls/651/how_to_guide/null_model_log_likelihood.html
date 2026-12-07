@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compute the Null-Model Log-Likelihood &#8212; nemos 0.2.10.dev627 documentation</title>
+    <title>Compute the Null-Model Log-Likelihood &#8212; nemos 0.2.10.dev630 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=e86bca38"></script>
+    <script src="../_static/documentation_options.js?v=472d8ab1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev627 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev627 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev630 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev630 documentation - Home"/>
   
   
 </a></div>
@@ -595,12 +595,12 @@
 </div>
 <section id="multiple-neurons">
 <h2>Multiple neurons<a class="headerlink" href="#multiple-neurons" title="Link to this heading">#</a></h2>
-<p>When working with multiple neurons, we can give each neuron its own mean, by constructing a matrix that has a different value in each column. To do so, take the mean along the sample axis and broadcast it back to the shape of <code class="docutils literal notranslate"><span class="pre">y_pop</span></code>.</p>
+<p>When working with multiple neurons, we can give each neuron its own mean, by constructing a matrix that has a different value in each column. To do so, take the mean of each column and repeat it at every sample, so that <code class="docutils literal notranslate"><span class="pre">null_rate_pop</span></code> has the shape of <code class="docutils literal notranslate"><span class="pre">y_pop</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span><span class="p">,</span> <span class="n">y_pop</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_poisson</span><span class="p">(</span><span class="n">n_neurons</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
 
-<span class="n">null_rate_pop</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">y_pop</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">y_pop</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">null_rate_pop</span> <span class="o">=</span> <span class="n">y_pop</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">y_pop</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"null log-likelihood:"</span><span class="p">,</span> <span class="n">obs</span><span class="o">.</span><span class="n">log_likelihood</span><span class="p">(</span><span class="n">y_pop</span><span class="p">,</span> <span class="n">null_rate_pop</span><span class="p">))</span>
 </pre></div>
