@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>The Abstract Class BaseRegressor &#8212; nemos 0.2.10.dev630 documentation</title>
+    <title>The Abstract Class BaseRegressor &#8212; nemos 0.2.10.dev631 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=472d8ab1"></script>
+    <script src="../_static/documentation_options.js?v=e3550ea8"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -139,8 +139,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev630 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev630 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev631 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev631 documentation - Home"/>
   
   
 </a></div>
@@ -554,7 +554,7 @@ As a <code class="docutils literal notranslate"><span class="pre">BaseRegressor<
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">regularizer</span></code>: An instance of the <a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Regularizer.html#nemos.regularizer.Regularizer" title="nemos.regularizer.Regularizer"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">nemos.regularizer.Regularizer</span></code></span></a> class. The setter for this property accepts either the instance directly or a string that is used to instantiate the appropriate regularizer.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">regularizer_strength</span></code>: A float quantifying the amount of regularization.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">solver_name</span></code>: One of the supported solvers in the solver registry, currently “GradientDescent”, “BFGS”, “LBFGS”, “ProximalGradient”, “SVRG”, and “NonlinearCG”.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solver_name</span></code>: One of the supported solvers in the solver registry, currently “GradientDescent”, “BFGS”, “LBFGS”, “ProximalLBFGS”, “NonlinearCG”, “ProximalGradient”, “SVRG”, “ProxSVRG”, “Newton”, and “ProximalNewton”.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">solver_kwargs</span></code>: Extra keyword arguments to be passed at solver initialization.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">optimizer_init_state</span></code>, <code class="docutils literal notranslate"><span class="pre">optimizer_update</span></code>, <code class="docutils literal notranslate"><span class="pre">optimizer_run</span></code>: Read-only property with a partially evaluated <code class="docutils literal notranslate"><span class="pre">solver.init_state</span></code>, <code class="docutils literal notranslate"><span class="pre">solver.update</span></code> and, <code class="docutils literal notranslate"><span class="pre">solver.run</span></code> methods. The partial evaluation guarantees a consistent API for all solvers.</p></li>
 </ul>

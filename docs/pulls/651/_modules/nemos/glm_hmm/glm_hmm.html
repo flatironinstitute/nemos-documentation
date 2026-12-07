@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nemos.glm_hmm.glm_hmm &#8212; nemos 0.2.10.dev630 documentation</title>
+    <title>nemos.glm_hmm.glm_hmm &#8212; nemos 0.2.10.dev631 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=472d8ab1"></script>
+    <script src="../../../_static/documentation_options.js?v=e3550ea8"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -136,8 +136,8 @@
     
     
     
-    <img src="../../../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev630 documentation - Home"/>
-    <img src="../../../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev630 documentation - Home"/>
+    <img src="../../../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev631 documentation - Home"/>
+    <img src="../../../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev631 documentation - Home"/>
   
   
 </a></div>
@@ -572,17 +572,20 @@
 <span class="sd">    +===============+==================+=======================================================+</span>
 <span class="sd">    | UnRegularized | LBFGS            | GradientDescent, BFGS, LBFGS, NonlinearCG,            |</span>
 <span class="sd">    |               |                  | ProximalGradient, SVRG, ProxSVRG, Newton,             |</span>
-<span class="sd">    |               |                  | ProximalNewton                                        |</span>
+<span class="sd">    |               |                  | ProximalNewton, ProximalLBFGS                         |</span>
 <span class="sd">    +---------------+------------------+-------------------------------------------------------+</span>
 <span class="sd">    | Ridge         | LBFGS            | GradientDescent, BFGS, LBFGS, NonlinearCG,            |</span>
 <span class="sd">    |               |                  | ProximalGradient, SVRG, ProxSVRG, Newton,             |</span>
-<span class="sd">    |               |                  | ProximalNewton                                        |</span>
+<span class="sd">    |               |                  | ProximalNewton, ProximalLBFGS                         |</span>
 <span class="sd">    +---------------+------------------+-------------------------------------------------------+</span>
-<span class="sd">    | Lasso         | ProximalGradient | ProximalGradient, ProxSVRG, ProximalNewton            |</span>
+<span class="sd">    | Lasso         | ProximalLBFGS    | ProximalGradient, ProxSVRG, ProximalNewton,           |</span>
+<span class="sd">    |               |                  | ProximalLBFGS                                         |</span>
 <span class="sd">    +---------------+------------------+-------------------------------------------------------+</span>
-<span class="sd">    | ElasticNet    | ProximalGradient | ProximalGradient, ProxSVRG, ProximalNewton            |</span>
+<span class="sd">    | ElasticNet    | ProximalLBFGS    | ProximalGradient, ProxSVRG, ProximalNewton,           |</span>
+<span class="sd">    |               |                  | ProximalLBFGS                                         |</span>
 <span class="sd">    +---------------+------------------+-------------------------------------------------------+</span>
-<span class="sd">    | GroupLasso    | ProximalGradient | ProximalGradient, ProxSVRG, ProximalNewton            |</span>
+<span class="sd">    | GroupLasso    | ProximalLBFGS    | ProximalGradient, ProxSVRG, ProximalNewton,           |</span>
+<span class="sd">    |               |                  | ProximalLBFGS                                         |</span>
 <span class="sd">    +---------------+------------------+-------------------------------------------------------+</span>
 
 <span class="sd">    Parameters</span>
@@ -629,7 +632,7 @@
 <span class="sd">        Solver used for the GLM M-step. The solver must be valid for the chosen</span>
 <span class="sd">        regularizer (see table above). Default is ``None``, in which case the</span>
 <span class="sd">        regularizer's default solver is selected (``"LBFGS"`` for Ridge /</span>
-<span class="sd">        UnRegularized, ``"ProximalGradient"`` for Lasso / ElasticNet /</span>
+<span class="sd">        UnRegularized, ``"ProximalLBFGS"`` for Lasso / ElasticNet /</span>
 <span class="sd">        GroupLasso).</span>
 <span class="sd">    solver_kwargs :</span>
 <span class="sd">        Optional dictionary for keyword arguments that are passed to the solver when instantiated.</span>
