@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Solvers &#8212; nemos 0.2.10.dev646 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_contributors.css?v=fe9086e2" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/code-tabs.css?v=1bc26e2f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c82f3f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=cdc2a9f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/code-tabs.js?v=c983d12e"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/solvers';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+    <link rel="icon" href="../_static/NeMoS_favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Basis Function" href="basis/README.html" />
+    <link rel="prev" title="Regularizers" href="regularizers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.2.10" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev646 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev646 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="README.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to_guide/README.html">
+    How-To
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/README.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../reference/README.html">
+    Reference
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developers_notes/README.html">
+    For Developers
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/flatironinstitute/nemos/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nemos_neuro" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="README.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to_guide/README.html">
+    How-To
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/README.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/README.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developers_notes/README.html">
+    For Developers
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/flatironinstitute/nemos/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nemos_neuro" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="models/glm/README.html">GLM</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/intro.html">Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/single_neuron.html">GLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/population.html">PopulationGLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/classifier.html">ClassifierGLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/population_classifier.html">ClassifierPopulationGLM</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="models/glm_hmm/README.html">GLM-HMM</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Model components</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="observation_models.html">Observation models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="regularizers.html">Regularizers</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Solvers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Feature Design</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="basis/README.html">Background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pynapple.html">Pynapple Compatibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/eval_vs_conv.html">Basis types: eval vs conv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/disjoint_epochs.html">Handling disjoint epochs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/addition.html">Multiple predictors: basis addition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/multiplication.html">Multi-dim predictors: basis multiplication</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="basis/advanced.html">Advanced</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="basis/jit_performance.html">Performance: JIT-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basis/custom.html">Custom basis object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basis/transformers.html">sklearn transformers</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Model selection and pipelining with sklearn</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="sklearn_compatibility/basis_transformer.html">Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sklearn_compatibility/pipeline.html">Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sklearn_compatibility/cross_validation.html">Grid searches</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scalability &amp; Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="scalability/README.html">Stochastic fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scalability/custom_update.html">Custom update</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="README.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Solvers</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="important admonition">
+<p class="admonition-title">Download</p>
+<p>Download this notebook: <strong><a class="reference download internal" download="" href="../_downloads/616f1eb1002fb9c15b98f039b3ff4013/solvers.ipynb"><code class="xref download myst-nb docutils literal notranslate"><span class="pre">solvers.ipynb</span></code></a></strong>!</p>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span>
+    <span class="s2">"ignore"</span><span class="p">,</span>
+    <span class="n">message</span><span class="o">=</span><span class="s2">"Solver state .* does not have a ``.converged``"</span><span class="p">,</span>
+    <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<section class="tex2jax_ignore mathjax_ignore" id="solvers-overview">
+<span id="solvers"></span><h1>Solvers<a class="headerlink" href="#solvers-overview" title="Link to this heading">#</a></h1>
+<p>In NeMoS, a solver implements a general-purpose nonlinear optimization algorithm: it minimizes a loss over a pytree of parameters, optionally penalized by a <a class="reference internal" href="regularizers.html#regularizers-overview"><span class="std std-ref">regularizer</span></a>.</p>
+<p>Models such as <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM" title="nemos.glm.GLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLM</span></code></span></a> and <a class="reference internal" href="../api/generated/glm_hmm/nemos.glm_hmm.GLMHMM.html#nemos.glm_hmm.GLMHMM" title="nemos.glm_hmm.GLMHMM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLMHMM</span></code></span></a> create a solver from their <code class="docutils literal notranslate"><span class="pre">solver_name</span></code> and <code class="docutils literal notranslate"><span class="pre">solver_kwargs</span></code> and use it to minimize their loss. After fitting, you can access it directly as <code class="docutils literal notranslate"><span class="pre">model.solver</span></code>.</p>
+<p>The rest of this page is organized as follows:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#solvers-available"><span class="std std-ref">Available Solvers</span></a> lists the solvers, the regularizers each accepts, and which ones support stochastic optimization.</p></li>
+<li><p><a class="reference internal" href="#solvers-usage"><span class="std std-ref">Usage</span></a> shows minimal examples of using solvers in a model and on your own loss.</p></li>
+<li><p>The remaining sections document the initialization and the methods, and how to write and register your own solver.</p></li>
+</ul>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#solvers-available" id="id1">Available Solvers</a></p></li>
+<li><p><a class="reference internal" href="#solvers-usage" id="id2">Usage</a></p>
+<ul>
+<li><p><a class="reference internal" href="#in-a-model" id="id3">In a model</a></p></li>
+<li><p><a class="reference internal" href="#on-its-own" id="id4">On its own</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#solvers-initialization" id="id5">Initialization</a></p></li>
+<li><p><a class="reference internal" href="#solvers-methods" id="id6">Methods</a></p>
+<ul>
+<li><p><a class="reference internal" href="#init-state" id="id7"><code class="docutils literal notranslate"><span class="pre">init_state</span></code></a></p></li>
+<li><p><a class="reference internal" href="#update" id="id8"><code class="docutils literal notranslate"><span class="pre">update</span></code></a></p></li>
+<li><p><a class="reference internal" href="#run" id="id9"><code class="docutils literal notranslate"><span class="pre">run</span></code></a></p></li>
+<li><p><a class="reference internal" href="#stochastic-run" id="id10"><code class="docutils literal notranslate"><span class="pre">stochastic_run</span></code></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#solvers-custom" id="id11">Custom solvers</a></p>
+<ul>
+<li><p><a class="reference internal" href="#solvers-writing" id="id12">Writing a solver</a></p></li>
+<li><p><a class="reference internal" href="#solvers-registering" id="id13">Registering a solver</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="solvers-available">
+<span id="available-solvers"></span><h2><a class="toc-backref" href="#id1" role="doc-backlink">Available Solvers</a><a class="headerlink" href="#solvers-available" title="Link to this heading">#</a></h2>
+<p>Each algorithm is implemented by one or more backends. The table below is generated from a registry of the available solvers: the regularizers are those that accept the algorithm, and the last column marks the algorithms that support stochastic optimization. For a comparison of their speed and accuracy, see the <a class="reference internal" href="../reference/benchmarking.html#solver-selection"><span class="std std-ref">benchmarks</span></a>.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Markdown</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">nemos</span><span class="w"> </span><span class="kn">import</span> <span class="n">solvers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nemos._regularizer_builder</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AVAILABLE_REGULARIZERS</span><span class="p">,</span>
+    <span class="n">instantiate_regularizer</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">regularizers</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">instantiate_regularizer</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">AVAILABLE_REGULARIZERS</span><span class="p">}</span>
+
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"| algorithm | backends | regularizers | stochastic |"</span><span class="p">,</span>
+    <span class="s2">"| --- | --- | --- | --- |"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">algo</span> <span class="ow">in</span> <span class="n">solvers</span><span class="o">.</span><span class="n">list_available_algorithms</span><span class="p">():</span>
+    <span class="n">backends</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">`"</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">solvers</span><span class="o">.</span><span class="n">list_algo_backends</span><span class="p">(</span><span class="n">algo</span><span class="p">))</span>
+    <span class="n">accepted</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">reg</span> <span class="ow">in</span> <span class="n">regularizers</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">algo</span> <span class="ow">in</span> <span class="n">reg</span><span class="o">.</span><span class="n">allowed_solvers</span>
+    <span class="p">)</span>
+    <span class="n">stochastic</span> <span class="o">=</span> <span class="s2">"yes"</span> <span class="k">if</span> <span class="n">solvers</span><span class="o">.</span><span class="n">supports_stochastic</span><span class="p">(</span><span class="n">algo</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">algo</span><span class="si">}</span><span class="s2">` | </span><span class="si">{</span><span class="n">backends</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">accepted</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">stochastic</span><span class="si">}</span><span class="s2"> |"</span><span class="p">)</span>
+<span class="n">Markdown</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>algorithm</p></th>
+<th class="head"><p>backends</p></th>
+<th class="head"><p>regularizers</p></th>
+<th class="head"><p>stochastic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GradientDescent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optimistix</span></code>, <code class="docutils literal notranslate"><span class="pre">optax+optimistix</span></code></p></td>
+<td><p>UnRegularized, Ridge</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optimistix</span></code></p></td>
+<td><p>UnRegularized, Ridge, Lasso, GroupLasso, ElasticNet</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LBFGS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optax+optimistix</span></code></p></td>
+<td><p>UnRegularized, Ridge</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BFGS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optimistix</span></code></p></td>
+<td><p>UnRegularized, Ridge</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NonlinearCG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optimistix</span></code></p></td>
+<td><p>UnRegularized, Ridge</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SVRG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nemos</span></code></p></td>
+<td><p>UnRegularized, Ridge</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProxSVRG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nemos</span></code></p></td>
+<td><p>UnRegularized, Ridge, Lasso, GroupLasso, ElasticNet</p></td>
+<td><p>yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Newton</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nemos</span></code></p></td>
+<td><p>UnRegularized, Ridge</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProximalNewton</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nemos</span></code></p></td>
+<td><p>UnRegularized, Ridge, Lasso, GroupLasso, ElasticNet</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProximalLBFGS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nemos</span></code></p></td>
+<td><p>UnRegularized, Ridge, Lasso, GroupLasso, ElasticNet</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="solvers-usage">
+<span id="usage"></span><h2><a class="toc-backref" href="#id2" role="doc-backlink">Usage</a><a class="headerlink" href="#solvers-usage" title="Link to this heading">#</a></h2>
+<section id="in-a-model">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">In a model</a><a class="headerlink" href="#in-a-model" title="Link to this heading">#</a></h3>
+<p>A model takes the algorithm by name, as <code class="docutils literal notranslate"><span class="pre">solver_name</span></code>, and its settings as <code class="docutils literal notranslate"><span class="pre">solver_kwargs</span></code>. The name is used to select a solver from a <a class="reference internal" href="#solvers-available"><span class="std std-ref">registry</span></a>, and the model stores the selection as <code class="docutils literal notranslate"><span class="pre">solver_spec</span></code>: the algorithm, the backend, and the class implementing it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">nemos</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nmo</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">glm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">solver_name</span><span class="o">=</span><span class="s2">"LBFGS"</span><span class="p">,</span> <span class="n">solver_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"tol"</span><span class="p">:</span> <span class="mf">1e-8</span><span class="p">})</span>
+<span class="n">model</span><span class="o">.</span><span class="n">solver_spec</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>"LBFGS[optax+optimistix]" - SolverSpec(
+    algo_name="LBFGS",
+    backend="optax+optimistix",
+    implementation=nemos.solvers._optax_optimistix_solvers.OptimistixOptaxLBFGS
+)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Append <code class="docutils literal notranslate"><span class="pre">[backend]</span></code> to the name to select a backend other than the default.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">glm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">solver_name</span><span class="o">=</span><span class="s2">"GradientDescent[optax+optimistix]"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">solver_spec</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>"GradientDescent[optax+optimistix]" - SolverSpec(
+    algo_name="GradientDescent",
+    backend="optax+optimistix",
+    implementation=nemos.solvers._optax_optimistix_solvers.OptimistixOptaxGradientDescent
+)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="on-its-own">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">On its own</a><a class="headerlink" href="#on-its-own" title="Link to this heading">#</a></h3>
+<p>To minimize a loss of your own, select the solver with <a class="reference internal" href="../api/generated/solvers/nemos.solvers.get_solver.html#nemos.solvers.get_solver" title="nemos.solvers.get_solver"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">get_solver</span></code></span></a>, and initialize its <code class="docutils literal notranslate"><span class="pre">implementation</span></code> class with the loss, a regularizer and its strength. The loss takes the parameters, a pytree of arrays, followed by any positional arguments, here the data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gaussian</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">least_squares</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">y</span> <span class="o">-</span> <span class="n">X</span> <span class="o">@</span> <span class="n">params</span><span class="p">[</span><span class="s2">"coef"</span><span class="p">]</span> <span class="o">-</span> <span class="n">params</span><span class="p">[</span><span class="s2">"intercept"</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="n">init_params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"coef"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"intercept"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+
+<span class="n">solver_class</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">get_solver</span><span class="p">(</span><span class="s2">"LBFGS"</span><span class="p">)</span><span class="o">.</span><span class="n">implementation</span>
+<span class="n">solver</span> <span class="o">=</span> <span class="n">solver_class</span><span class="p">(</span>
+    <span class="n">least_squares</span><span class="p">,</span>
+    <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">UnRegularized</span><span class="p">(),</span>
+    <span class="kc">None</span><span class="p">,</span>  <span class="c1"># regularizer strength, none without a penalty</span>
+    <span class="n">has_aux</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">init_params</span><span class="o">=</span><span class="n">init_params</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">run</span></code> minimizes the loss, and passes the data on to it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">aux</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">init_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">params</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'coef': Array([-1.2266525 , -0.78194904,  0.24620801,  1.0544201 ,  1.4651163 ,
+         0.11026421, -0.45892304, -1.573494  ], dtype=float32),
+ 'intercept': Array([-1.1650094], dtype=float32)}
+</pre></div>
+</div>
+</div>
+</div>
+<p>See <a class="reference internal" href="#solvers-initialization"><span class="std std-ref">Initialization</span></a> and <a class="reference internal" href="#solvers-methods"><span class="std std-ref">Methods</span></a> for each argument and method.</p>
+</section>
+</section>
+<section id="solvers-initialization">
+<span id="initialization"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">Initialization</a><a class="headerlink" href="#solvers-initialization" title="Link to this heading">#</a></h2>
+<p>A solver is initialized with:</p>
+<ul class="simple">
+<li><p>the loss, called as <code class="docutils literal notranslate"><span class="pre">loss(params,</span> <span class="pre">*args)</span></code>;</p></li>
+<li><p>the regularizer and its strength, which define the penalty added to the loss: <code class="docutils literal notranslate"><span class="pre">UnRegularized()</span></code> and <code class="docutils literal notranslate"><span class="pre">None</span></code> for no penalty;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">has_aux</span></code>, <code class="docutils literal notranslate"><span class="pre">True</span></code> if the loss returns a tuple of a scalar and auxiliary values, <code class="docutils literal notranslate"><span class="pre">False</span></code> if it returns a scalar;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">init_params</span></code>, the initial parameters, which the regularizer uses to set up the penalty;</p></li>
+<li><p>the solver settings, as keyword arguments.</p></li>
+</ul>
+<p>The settings are the same as the keys of a model’s <code class="docutils literal notranslate"><span class="pre">solver_kwargs</span></code>. To see them, print the solver’s documentation with <a class="reference internal" href="../api/generated/solvers/nemos.solvers.get_solver_documentation.html#nemos.solvers.get_solver_documentation" title="nemos.solvers.get_solver_documentation"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">get_solver_documentation</span></code></span></a>. The next cell prints the start of the <code class="docutils literal notranslate"><span class="pre">LBFGS</span></code> docstring, up to the list of accepted arguments, which <a class="reference internal" href="../api/generated/solvers/nemos.solvers.AbstractSolver.html#nemos.solvers.AbstractSolver.get_accepted_arguments" title="nemos.solvers.AbstractSolver.get_accepted_arguments"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">get_accepted_arguments</span></code></span></a> also returns.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">nemos.solvers</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_solver_documentation</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">get_solver_documentation</span><span class="p">(</span><span class="s2">"LBFGS"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[:</span><span class="mi">27</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Showing docstring of nemos.solvers._optax_optimistix_solvers.OptimistixOptaxLBFGS.
+For potentially more info, use `show_help=True`.
+
+L-BFGS implementation using optax.lbfgs wrapped by optimistix.OptaxMinimiser.
+
+Convergence criterion is implemented by Optimistix, so the Cauchy criterion is used.
+
+Accepted arguments:
+-------------------
+- adjoint
+- has_aux
+- init_params
+- maxiter
+- memory_size
+- norm
+- optim
+- options
+- rtol
+- scale_init_precond
+- stepsize
+- tags
+- throw
+- tol
+- verbose
+
+Note that for backward compatibility the `atol` parameter used in Optimistix
+is referred to as `tol` in NeMoS.
+</pre></div>
+</div>
+</div>
+</div>
+<p>For example, a tighter tolerance and a larger number of iterations:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">solver</span> <span class="o">=</span> <span class="n">solver_class</span><span class="p">(</span>
+    <span class="n">least_squares</span><span class="p">,</span>
+    <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">UnRegularized</span><span class="p">(),</span>
+    <span class="kc">None</span><span class="p">,</span>
+    <span class="n">has_aux</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">init_params</span><span class="o">=</span><span class="n">init_params</span><span class="p">,</span>
+    <span class="n">tol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">,</span>
+    <span class="n">maxiter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="solvers-methods">
+<span id="methods"></span><h2><a class="toc-backref" href="#id6" role="doc-backlink">Methods</a><a class="headerlink" href="#solvers-methods" title="Link to this heading">#</a></h2>
+<p>Every method takes the parameters first, and passes its other positional arguments, here <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>, on to the loss.</p>
+<section id="init-state">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">init_state</span></code></a><a class="headerlink" href="#init-state" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../api/generated/solvers/nemos.solvers.AbstractSolver.html#nemos.solvers.AbstractSolver.init_state" title="nemos.solvers.AbstractSolver.init_state"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">init_state</span></code></span></a> returns the initial state of the solver, which holds what the algorithm carries from one step to the next. Its content depends on the solver.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">state</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">init_state</span><span class="p">(</span><span class="n">init_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="update">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">update</span></code></a><a class="headerlink" href="#update" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../api/generated/solvers/nemos.solvers.AbstractSolver.html#nemos.solvers.AbstractSolver.update" title="nemos.solvers.AbstractSolver.update"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">update</span></code></span></a> takes one step from the current parameters and state. It returns the new parameters, the new state, and the auxiliary values of the loss, <code class="docutils literal notranslate"><span class="pre">None</span></code> when <code class="docutils literal notranslate"><span class="pre">has_aux=False</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="n">init_params</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">aux</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">least_squares</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(1.0230894, dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<p>A loop over <code class="docutils literal notranslate"><span class="pre">update</span></code> allows you to run your own code between steps, see the <a class="reference internal" href="../how_to_guide/manual_batching_loop.html"><span class="std std-doc">manual batching guide</span></a> for an example.</p>
+</section>
+<section id="run">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">run</span></code></a><a class="headerlink" href="#run" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../api/generated/solvers/nemos.solvers.AbstractSolver.html#nemos.solvers.AbstractSolver.run" title="nemos.solvers.AbstractSolver.run"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">run</span></code></span></a> starts from the initial parameters and takes steps until the convergence criterion is met, or <code class="docutils literal notranslate"><span class="pre">maxiter</span></code> steps are taken. It returns the same three values as <code class="docutils literal notranslate"><span class="pre">update</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">aux</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">init_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">least_squares</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(1.021931, dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="stochastic-run">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">stochastic_run</span></code></a><a class="headerlink" href="#stochastic-run" title="Link to this heading">#</a></h3>
+<p>The solvers that support stochastic optimization, marked in <a class="reference internal" href="#solvers-available"><span class="std std-ref">Available Solvers</span></a>, also implement <a class="reference internal" href="../api/generated/solvers/nemos.solvers.AbstractSolver.html#nemos.solvers.AbstractSolver.stochastic_run" title="nemos.solvers.AbstractSolver.stochastic_run"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">stochastic_run</span></code></span></a>. It takes a <a class="reference internal" href="../api/generated/stochastic_optimization/nemos.batching.DataLoader.html#nemos.batching.DataLoader" title="nemos.batching.DataLoader"><span class="xref myst py py-class">data loader</span></a>, such as <a class="reference internal" href="../api/generated/stochastic_optimization/nemos.batching.ArrayDataLoader.html#nemos.batching.ArrayDataLoader" title="nemos.batching.ArrayDataLoader"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">ArrayDataLoader</span></code></span></a>, in place of the data, and runs the algorithm on its batches, for <code class="docutils literal notranslate"><span class="pre">n_passes</span></code> passes over the data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">nemos.batching</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayDataLoader</span>
+
+<span class="n">loader</span> <span class="o">=</span> <span class="n">ArrayDataLoader</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="s2">"full"</span><span class="p">)</span>
+
+<span class="n">gd_class</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">get_solver</span><span class="p">(</span><span class="s2">"GradientDescent"</span><span class="p">)</span><span class="o">.</span><span class="n">implementation</span>
+<span class="n">gd</span> <span class="o">=</span> <span class="n">gd_class</span><span class="p">(</span>
+    <span class="n">least_squares</span><span class="p">,</span>
+    <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">UnRegularized</span><span class="p">(),</span>
+    <span class="kc">None</span><span class="p">,</span>
+    <span class="n">has_aux</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">init_params</span><span class="o">=</span><span class="n">init_params</span><span class="p">,</span>
+    <span class="n">stepsize</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+    <span class="n">acceleration</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># stochastic optimization requires no acceleration</span>
+<span class="p">)</span>
+
+<span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">aux</span> <span class="o">=</span> <span class="n">gd</span><span class="o">.</span><span class="n">stochastic_run</span><span class="p">(</span><span class="n">init_params</span><span class="p">,</span> <span class="n">loader</span><span class="p">,</span> <span class="n">n_passes</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+
+<span class="n">least_squares</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(1.0558733, dtype=float32)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Stochastic solvers</p>
+<p>A stochastic solver takes each step on a batch of the data rather than on all of it, which allows fitting data that do not fit in memory. The stochastic solvers are of two kinds:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GradientDescent</span></code> and <code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code> step along the gradient of the loss on the batch. They need an explicit step size and no acceleration, as in the example above.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SVRG</span></code> and <code class="docutils literal notranslate"><span class="pre">ProxSVRG</span></code> correct the gradient on the batch with the full gradient at a reference point, computed once per pass over the data, which reduces the variance of the steps.</p></li>
+</ul>
+<p>Models use these solvers through <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM.stochastic_fit" title="nemos.glm.GLM.stochastic_fit"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">stochastic_fit</span></code></span></a>, which takes a data loader in place of <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. The how-to guides cover <a class="reference internal" href="../how_to_guide/stochastic_fit.html"><span class="std std-doc">stochastic optimization</span></a> and <a class="reference internal" href="../how_to_guide/custom_dataloader.html"><span class="std std-doc">writing a custom data loader</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="solvers-custom">
+<span id="custom-solvers"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">Custom solvers</a><a class="headerlink" href="#solvers-custom" title="Link to this heading">#</a></h2>
+<section id="solvers-writing">
+<span id="writing-a-solver"></span><h3><a class="toc-backref" href="#id12" role="doc-backlink">Writing a solver</a><a class="headerlink" href="#solvers-writing" title="Link to this heading">#</a></h3>
+<p>A solver does not need to inherit from a NeMoS class. Any class can be used as a solver, provided it has the methods listed below, with the same signatures. This list of methods is the <a class="reference internal" href="../api/generated/solvers/nemos.solvers.SolverProtocol.html#nemos.solvers.SolverProtocol" title="nemos.solvers.SolverProtocol"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">SolverProtocol</span></code></span></a>, and its methods are the ones described in <a class="reference internal" href="#solvers-initialization"><span class="std std-ref">Initialization</span></a> and <a class="reference internal" href="#solvers-methods"><span class="std std-ref">Methods</span></a>.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">nemos.solvers</span><span class="w"> </span><span class="kn">import</span> <span class="n">SolverProtocol</span>
+
+<span class="c1"># the source of SolverProtocol, without its docstrings</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">textwrap</span><span class="o">.</span><span class="n">dedent</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getsource</span><span class="p">(</span><span class="n">SolverProtocol</span><span class="p">))</span>
+<span class="n">docstring_lines</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">ast</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">source</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">ClassDef</span><span class="p">,</span> <span class="n">ast</span><span class="o">.</span><span class="n">FunctionDef</span><span class="p">))</span> <span class="ow">and</span> <span class="n">ast</span><span class="o">.</span><span class="n">get_docstring</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+        <span class="n">docstring_lines</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lineno</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">body</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">end_lineno</span><span class="p">))</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">docstring_lines</span><span class="p">]</span>
+<span class="n">Markdown</span><span class="p">(</span><span class="s2">"```python</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">```"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+<div class="cell_output docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@runtime_checkable</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SolverProtocol</span><span class="p">(</span><span class="n">Protocol</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">SolverState</span><span class="p">]):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">unregularized_loss</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span>
+        <span class="n">regularizer</span><span class="p">:</span> <span class="n">Regularizer</span><span class="p">,</span>
+        <span class="n">regularizer_strength</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">has_aux</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+        <span class="n">init_params</span><span class="p">:</span> <span class="n">Params</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">solver_init_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">init_params</span><span class="p">:</span> <span class="n">Params</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SolverState</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Params</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">SolverState</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">init_params</span><span class="p">:</span> <span class="n">Params</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_accepted_arguments</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span> <span class="o">...</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In these signatures:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Params</span></code> is a pytree of arrays.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SolverState</span></code> can be any object. It usually stores the intermediate values that the algorithm uses to select the next step at each <code class="docutils literal notranslate"><span class="pre">update</span></code>, such as the current gradient or the current step size.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">StepResult</span></code> is the tuple <code class="docutils literal notranslate"><span class="pre">(params,</span> <span class="pre">state,</span> <span class="pre">aux)</span></code>, with <code class="docutils literal notranslate"><span class="pre">aux</span></code> the auxiliary values of the loss.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_accepted_arguments</span></code> returns the set of argument names that the solver takes as settings.</p></li>
+</ul>
+<div class="note admonition">
+<p class="admonition-title">No regularization</p>
+<p>A solver always receives a regularizer. For a loss without a penalty, pass <code class="docutils literal notranslate"><span class="pre">UnRegularized()</span></code> and strength <code class="docutils literal notranslate"><span class="pre">None</span></code> to <code class="docutils literal notranslate"><span class="pre">__init__</span></code>: the <code class="docutils literal notranslate"><span class="pre">penalized_loss</span></code> of <code class="docutils literal notranslate"><span class="pre">UnRegularized</span></code> returns the loss unchanged.</p>
+</div>
+<p>For example, the class below implements gradient descent with a fixed step size. Its state records the number of steps taken and the last loss value.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleGD</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Gradient descent with a fixed step size."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">unregularized_loss</span><span class="p">,</span>
+        <span class="n">regularizer</span><span class="p">,</span>
+        <span class="n">regularizer_strength</span><span class="p">,</span>
+        <span class="n">has_aux</span><span class="p">,</span>
+        <span class="n">init_params</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">stepsize</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">maxiter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">regularizer</span><span class="o">.</span><span class="n">penalized_loss</span><span class="p">(</span>
+            <span class="n">unregularized_loss</span><span class="p">,</span> <span class="n">init_params</span><span class="p">,</span> <span class="n">regularizer_strength</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value_and_grad</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">value_and_grad</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">has_aux</span><span class="o">=</span><span class="n">has_aux</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">has_aux</span> <span class="o">=</span> <span class="n">has_aux</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stepsize</span> <span class="o">=</span> <span class="n">stepsize</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maxiter</span> <span class="o">=</span> <span class="n">maxiter</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_accepted_arguments</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"stepsize"</span><span class="p">,</span> <span class="s2">"maxiter"</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">init_params</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"n_steps"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"loss"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">inf</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="n">value</span><span class="p">,</span> <span class="n">grad</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">value_and_grad</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+        <span class="n">loss</span><span class="p">,</span> <span class="n">aux</span> <span class="o">=</span> <span class="n">value</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_aux</span> <span class="k">else</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">,</span> <span class="n">g</span><span class="p">:</span> <span class="n">p</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">stepsize</span> <span class="o">*</span> <span class="n">g</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">grad</span><span class="p">)</span>
+        <span class="c1"># the loss is evaluated before the step</span>
+        <span class="k">return</span> <span class="n">params</span><span class="p">,</span> <span class="p">{</span><span class="s2">"n_steps"</span><span class="p">:</span> <span class="n">state</span><span class="p">[</span><span class="s2">"n_steps"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"loss"</span><span class="p">:</span> <span class="n">loss</span><span class="p">},</span> <span class="n">aux</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">init_params</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="n">params</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="n">init_params</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">init_state</span><span class="p">(</span><span class="n">init_params</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">maxiter</span><span class="p">):</span>
+            <span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">aux</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">aux</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="warning admonition">
+<p class="admonition-title">A minimal example</p>
+<p>Do not use <code class="docutils literal notranslate"><span class="pre">SimpleGD</span></code> in real applications. It takes a fixed number of steps, <code class="docutils literal notranslate"><span class="pre">maxiter</span></code>, without checking for convergence, and loops in Python.</p>
+</div>
+</section>
+<section id="solvers-registering">
+<span id="registering-a-solver"></span><h3><a class="toc-backref" href="#id13" role="doc-backlink">Registering a solver</a><a class="headerlink" href="#solvers-registering" title="Link to this heading">#</a></h3>
+<p>Once a class follows the protocol above, registering it allows you to use it as any other solver: a model selects it by name, as <code class="docutils literal notranslate"><span class="pre">solver_name</span></code>, and takes its settings as <code class="docutils literal notranslate"><span class="pre">solver_kwargs</span></code>.</p>
+<p><a class="reference internal" href="../api/generated/solvers/nemos.solvers.register.html#nemos.solvers.register" title="nemos.solvers.register"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">register</span></code></span></a> adds the class under an algorithm name and a backend name, and validates it: it checks that the class has the methods and signatures above.</p>
+<p>To be used in a model, a solver must also be allowed by the model’s regularizer. Call <a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Regularizer.html#nemos.regularizer.Regularizer.allow_solver" title="nemos.regularizer.Regularizer.allow_solver"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">allow_solver</span></code></span></a> with the algorithm name on each regularizer class that is compatible with the solver. A model with any other regularizer raises an error, which lists the allowed solvers and tells you how to allow yours.</p>
+<p>For example, register <code class="docutils literal notranslate"><span class="pre">SimpleGD</span></code>, allow it for losses without a penalty, and fit a model with it. After fitting, the model stores the final state of the solver as <code class="docutils literal notranslate"><span class="pre">solver_state_</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nmo</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"SimpleGD"</span><span class="p">,</span> <span class="n">SimpleGD</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"mybackend"</span><span class="p">)</span>
+<span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">UnRegularized</span><span class="o">.</span><span class="n">allow_solver</span><span class="p">(</span><span class="s2">"SimpleGD"</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">glm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span>
+    <span class="n">observation_model</span><span class="o">=</span><span class="s2">"Gaussian"</span><span class="p">,</span>
+    <span class="n">solver_name</span><span class="o">=</span><span class="s2">"SimpleGD"</span><span class="p">,</span>
+    <span class="n">solver_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"stepsize"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"maxiter"</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span>
+<span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="n">model</span><span class="o">.</span><span class="n">solver_state_</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'n_steps': 500, 'loss': Array(1.0229106, dtype=float32)}
+</pre></div>
+</div>
+</div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-info" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg></span><span class="sd-summary-text">Registration options</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">With <code class="docutils literal notranslate"><span class="pre">test_ridge_without_aux=True</span></code> or <code class="docutils literal notranslate"><span class="pre">test_ridge_with_aux=True</span></code>, <code class="docutils literal notranslate"><span class="pre">register</span></code> also runs the solver on a small ridge regression, with a loss that returns a scalar or a tuple with auxiliary values. To validate a class without registering it, use <a class="reference internal" href="../api/generated/solvers/nemos.solvers.validate_solver_class.html#nemos.solvers.validate_solver_class" title="nemos.solvers.validate_solver_class"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">validate_solver_class</span></code></span></a>. Registering a class under an algorithm and backend name that are already taken raises an error, unless you pass <code class="docutils literal notranslate"><span class="pre">replace=True</span></code>, for example when re-running a notebook cell.</p>
+</div>
+</details><section id="default-backend">
+<h4>Default backend<a class="headerlink" href="#default-backend" title="Link to this heading">#</a></h4>
+<p>An algorithm can have several backends, listed by <a class="reference internal" href="../api/generated/solvers/nemos.solvers.list_algo_backends.html#nemos.solvers.list_algo_backends" title="nemos.solvers.list_algo_backends"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">list_algo_backends</span></code></span></a>, and a model given the algorithm name alone uses the default one. If your class implements an algorithm that is already available, register it under the same algorithm name with a new backend.</p>
+<p>For example, register <code class="docutils literal notranslate"><span class="pre">SimpleGD</span></code> as a new backend of <code class="docutils literal notranslate"><span class="pre">GradientDescent</span></code>, and make it the default. A model given <code class="docutils literal notranslate"><span class="pre">solver_name=&quot;GradientDescent&quot;</span></code> then selects it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nmo</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">register</span><span class="p">(</span>
+    <span class="s2">"GradientDescent"</span><span class="p">,</span>
+    <span class="n">SimpleGD</span><span class="p">,</span>
+    <span class="n">backend</span><span class="o">=</span><span class="s2">"mybackend"</span><span class="p">,</span>
+    <span class="n">default</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+
+<span class="n">nmo</span><span class="o">.</span><span class="n">glm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">solver_name</span><span class="o">=</span><span class="s2">"GradientDescent"</span><span class="p">)</span><span class="o">.</span><span class="n">solver_spec</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>"GradientDescent[mybackend]" - SolverSpec(
+    algo_name="GradientDescent",
+    backend="mybackend",
+    implementation=__main__.SimpleGD
+)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Backends of the same algorithm</p>
+<p>The regularizers that accept the algorithm accept the new backend too, without calling <code class="docutils literal notranslate"><span class="pre">allow_solver</span></code>. A model selects a backend other than the default with <code class="docutils literal notranslate"><span class="pre">&quot;algorithm[backend]&quot;</span></code>, and <a class="reference internal" href="../api/generated/solvers/nemos.solvers.set_default_backend.html#nemos.solvers.set_default_backend" title="nemos.solvers.set_default_backend"><span class="xref myst py py-func"><code class="docutils literal notranslate"><span class="pre">set_default_backend</span></code></span></a> changes the default after registration.</p>
+</div>
+<p>The <a class="reference internal" href="../how_to_guide/custom_solvers.html"><span class="std std-doc">custom solver guide</span></a> walks through a complete example, wrapping a SciPy optimizer.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="regularizers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Regularizers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="basis/README.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Basis Function</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers-available">Available Solvers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers-usage">Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-a-model">In a model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-its-own">On its own</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers-initialization">Initialization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers-methods">Methods</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#init-state"><code class="docutils literal notranslate"><span class="pre">init_state</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#update"><code class="docutils literal notranslate"><span class="pre">update</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run"><code class="docutils literal notranslate"><span class="pre">run</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-run"><code class="docutils literal notranslate"><span class="pre">stochastic_run</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers-custom">Custom solvers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers-writing">Writing a solver</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solvers-registering">Registering a solver</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#default-backend">Default backend</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/solvers.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+<footer class="footer" style="border-top: 1px solid #ccc; padding-top: 10px">
+  <div class="container">
+    <div id="credits" style="width: 50%; float: left">
+      <p>
+      &#169; Copyright 2024, <a href="https://www.simonsfoundation.org/people/edoardo-balzani/">nemos authors</a>.<br/>
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> and the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/">PyData Theme</a>.<br/>
+      </p>
+    </div>
+    <div id="version" style="color: #999; float: right; margin: 15px">v0.2.10</div>
+    </div>
+  </div>
+</footer>
+  </body>
+</html>

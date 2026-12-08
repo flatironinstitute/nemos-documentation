@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Regularizers &#8212; nemos 0.2.10.dev646 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_contributors.css?v=fe9086e2" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/code-tabs.css?v=1bc26e2f" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c82f3f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=cdc2a9f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=6dbb43f8"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/code-tabs.js?v=c983d12e"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/regularizers';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+    <link rel="icon" href="../_static/NeMoS_favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Solvers" href="solvers.html" />
+    <link rel="prev" title="Observation Models" href="observation_models.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.2.10" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev646 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev646 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="README.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to_guide/README.html">
+    How-To
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/README.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../reference/README.html">
+    Reference
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../developers_notes/README.html">
+    For Developers
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/flatironinstitute/nemos/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nemos_neuro" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="README.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../how_to_guide/README.html">
+    How-To
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/README.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/README.html">
+    Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developers_notes/README.html">
+    For Developers
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/flatironinstitute/nemos/" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nemos_neuro" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="models/glm/README.html">GLM</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/intro.html">Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/single_neuron.html">GLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/population.html">PopulationGLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/classifier.html">ClassifierGLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/glm/population_classifier.html">ClassifierPopulationGLM</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="models/glm_hmm/README.html">GLM-HMM</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Model components</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="observation_models.html">Observation models</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Regularizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Feature Design</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="basis/README.html">Background</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pynapple.html">Pynapple Compatibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/eval_vs_conv.html">Basis types: eval vs conv</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/disjoint_epochs.html">Handling disjoint epochs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/addition.html">Multiple predictors: basis addition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="basis/multiplication.html">Multi-dim predictors: basis multiplication</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="basis/advanced.html">Advanced</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="basis/jit_performance.html">Performance: JIT-compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basis/custom.html">Custom basis object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basis/transformers.html">sklearn transformers</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Model selection and pipelining with sklearn</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="sklearn_compatibility/basis_transformer.html">Transformers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sklearn_compatibility/pipeline.html">Pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sklearn_compatibility/cross_validation.html">Grid searches</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scalability &amp; Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="scalability/README.html">Stochastic fit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scalability/custom_update.html">Custom update</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="README.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Regularizers</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="important admonition">
+<p class="admonition-title">Download</p>
+<p>Download this notebook: <strong><a class="reference download internal" download="" href="../_downloads/65f786c1f08b434323b1b266045bd72b/regularizers.ipynb"><code class="xref download myst-nb docutils literal notranslate"><span class="pre">regularizers.ipynb</span></code></a></strong>!</p>
+</div>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Show code cell source</p>
+<p class="expanded admonition-title">Hide code cell source</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span>
+    <span class="s2">"ignore"</span><span class="p">,</span>
+    <span class="n">message</span><span class="o">=</span><span class="s2">"plotting functions contained within `_documentation_utils` are intended for nemos's documentation."</span><span class="p">,</span>
+    <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span>
+    <span class="s2">"ignore"</span><span class="p">,</span>
+    <span class="n">message</span><span class="o">=</span><span class="s2">"Ignoring cached namespace 'core'"</span><span class="p">,</span>
+    <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">jax</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"jax_enable_x64"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<section class="tex2jax_ignore mathjax_ignore" id="regularizers-overview">
+<span id="regularizers"></span><h1>Regularizers<a class="headerlink" href="#regularizers-overview" title="Link to this heading">#</a></h1>
+<p>A <code class="docutils literal notranslate"><span class="pre">Regularizer</span></code> object implements the machinery for penalizing a loss function and for supporting non-smooth optimization.</p>
+<p>Models such as <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM" title="nemos.glm.GLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLM</span></code></span></a> and <a class="reference internal" href="../api/generated/glm_hmm/nemos.glm_hmm.GLMHMM.html#nemos.glm_hmm.GLMHMM" title="nemos.glm_hmm.GLMHMM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLMHMM</span></code></span></a> store one such object as an attribute and use it to define their penalized loss. You can access it directly as <code class="docutils literal notranslate"><span class="pre">model.regularizer</span></code>.</p>
+<p>The rest of this page is organized as follows:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#regularizers-usage"><span class="std std-ref">Usage</span></a> shows minimal examples of using <code class="docutils literal notranslate"><span class="pre">Regularizer</span></code> objects in a model and in your own code.</p></li>
+<li><p><a class="reference internal" href="#regularizers-background"><span class="std std-ref">Background</span></a> explains the math behind these objects.</p></li>
+<li><p>The remaining sections document the attributes and methods, the choice of which parameters to penalize, and how to set the strength.</p></li>
+</ul>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#available-regularizers" id="id3">Available Regularizers</a></p></li>
+<li><p><a class="reference internal" href="#regularizers-usage" id="id4">Usage</a></p>
+<ul>
+<li><p><a class="reference internal" href="#in-a-model" id="id5">In a model</a></p></li>
+<li><p><a class="reference internal" href="#on-its-own" id="id6">On its own</a></p></li>
+<li><p><a class="reference internal" href="#in-your-own-fit" id="id7">In your own fit</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#regularizers-background" id="id8">Background</a></p>
+<ul>
+<li><p><a class="reference internal" href="#the-penalized-objective" id="id9">The penalized objective</a></p></li>
+<li><p><a class="reference internal" href="#the-penalty-of-each-class" id="id10">The penalty of each class</a></p></li>
+<li><p><a class="reference internal" href="#regularizers-smooth-non-smooth" id="id11">Smooth and non-smooth penalties</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#regularizers-initialization" id="id12">Initialization</a></p></li>
+<li><p><a class="reference internal" href="#regularizers-attributes" id="id13">Attributes</a></p>
+<ul>
+<li><p><a class="reference internal" href="#allowed-solvers-and-default-solver" id="id14"><code class="docutils literal notranslate"><span class="pre">allowed_solvers</span></code> and <code class="docutils literal notranslate"><span class="pre">default_solver</span></code></a></p></li>
+<li><p><a class="reference internal" href="#mask" id="id15"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#regularizers-methods" id="id16">Methods</a></p>
+<ul>
+<li><p><a class="reference internal" href="#penalty" id="id17">Penalty</a></p></li>
+<li><p><a class="reference internal" href="#regularizers-penalized-loss" id="id18">Penalized loss</a></p></li>
+<li><p><a class="reference internal" href="#proximal-operator" id="id19">Proximal operator</a></p></li>
+<li><p><a class="reference internal" href="#solver-compatibility" id="id20">Solver compatibility</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#regularizers-choosing-what-to-regularize" id="id21">Choosing what to regularize</a></p>
+<ul>
+<li><p><a class="reference internal" href="#example-ridge-regularized-linear-regression" id="id22">Example: ridge regularized linear regression</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#setting-the-strength" id="id23">Setting the strength</a></p>
+<ul>
+<li><p><a class="reference internal" href="#one-strength-for-all-the-parameters" id="id24">One strength for all the parameters</a></p></li>
+<li><p><a class="reference internal" href="#fine-grained-strengths" id="id25">Fine-grained strengths</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#examples" id="id26">Examples</a></p></li>
+</ul>
+</nav>
+<section id="available-regularizers">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Available Regularizers</a><a class="headerlink" href="#available-regularizers" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Regularizer</p></th>
+<th class="head"><p>Penalty</p></th>
+<th class="head"><p>Effect on the coefficients</p></th>
+<th class="head"><p>Default solver</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.UnRegularized.html#nemos.regularizer.UnRegularized" title="nemos.regularizer.UnRegularized"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">UnRegularized</span></code></span></a></p></td>
+<td><p>none</p></td>
+<td><p>none</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LBFGS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Ridge.html#nemos.regularizer.Ridge" title="nemos.regularizer.Ridge"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">Ridge</span></code></span></a></p></td>
+<td><p>squared <span class="math notranslate nohighlight">\(\ell_2\)</span> norm</p></td>
+<td><p><a class="reference external" href="../examples.html?regularizer=Ridge">shrinkage</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LBFGS</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Lasso.html#nemos.regularizer.Lasso" title="nemos.regularizer.Lasso"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">Lasso</span></code></span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\ell_1\)</span> norm</p></td>
+<td><p><a class="reference external" href="../examples.html?regularizer=Lasso">sparsity</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.ElasticNet.html#nemos.regularizer.ElasticNet" title="nemos.regularizer.ElasticNet"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">ElasticNet</span></code></span></a></p></td>
+<td><p>weighted sum of the two</p></td>
+<td><p><a class="reference external" href="../examples.html?regularizer=ElasticNet">shrinkage and sparsity</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.GroupLasso.html#nemos.regularizer.GroupLasso" title="nemos.regularizer.GroupLasso"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GroupLasso</span></code></span></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\ell_2\)</span> norm of each group of coefficients</p></td>
+<td><p><a class="reference external" href="../examples.html?regularizer=GroupLasso">group sparsity</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="regularizers-usage">
+<span id="usage"></span><h2><a class="toc-backref" href="#id4" role="doc-backlink">Usage</a><a class="headerlink" href="#regularizers-usage" title="Link to this heading">#</a></h2>
+<section id="in-a-model">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">In a model</a><a class="headerlink" href="#in-a-model" title="Link to this heading">#</a></h3>
+<p>A model takes its regularizer by name, or as an object, and the strength as a separate argument. Pass an object when the class takes an argument, such as the <a class="reference internal" href="#regularizers-initialization"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">GroupLasso</span></code> mask</span></a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">nemos</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nmo</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">glm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">regularizer</span><span class="o">=</span><span class="s2">"Lasso"</span><span class="p">,</span> <span class="n">regularizer_strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">model</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+        <div style="
+            font-family: sans-serif;
+            margin-bottom: 10px;
+            padding: 10px 14px;
+            border-left: 4px solid #dc3545;
+            background-color: #f8f9fa;
+            color: #333;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 13px;
+        ">
+            <div>
+                <span style="font-weight: bold; margin-right: 15px;">
+                    Model State: <span style="color: #dc3545;">Unfitted</span>
+                </span>
+                </div>
+        </div>
+        <style>.sk-global {
+  /* Definition of color scheme common for light and dark mode */
+  --sklearn-color-text: #000;
+  --sklearn-color-text-muted: #666;
+  --sklearn-color-line: gray;
+  /* Definition of color scheme for unfitted estimators */
+  --sklearn-color-unfitted-level-0: #fff5e6;
+  --sklearn-color-unfitted-level-1: #f6e4d2;
+  --sklearn-color-unfitted-level-2: #ffe0b3;
+  --sklearn-color-unfitted-level-3: chocolate;
+  /* Definition of color scheme for fitted estimators */
+  --sklearn-color-fitted-level-0: #f0f8ff;
+  --sklearn-color-fitted-level-1: #d4ebff;
+  --sklearn-color-fitted-level-2: #b3dbfd;
+  --sklearn-color-fitted-level-3: cornflowerblue;
+}
+
+.sk-global.light {
+  /* Specific color for light theme */
+  --sklearn-color-text-on-default-background: black;
+  --sklearn-color-background: white;
+  --sklearn-color-border-box: black;
+  --sklearn-color-icon: #696969;
+}
+
+.sk-global.dark {
+  --sklearn-color-text-on-default-background: white;
+  --sklearn-color-background: #111;
+  --sklearn-color-border-box: white;
+  --sklearn-color-icon: #878787;
+}
+
+.sk-global {
+  color: var(--sklearn-color-text);
+}
+
+.sk-global pre {
+  padding: 0;
+}
+
+.sk-global input.sk-hidden--visually {
+  border: 0;
+  clip-path: inset(100%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.sk-global div.sk-dashed-wrapped {
+  border: 1px dashed var(--sklearn-color-line);
+  margin: 0 0.4em 0.5em 0.4em;
+  box-sizing: border-box;
+  padding-bottom: 0.4em;
+  background-color: var(--sklearn-color-background);
+}
+
+.sk-global div.sk-container {
+  /* jupyter's `normalize.less` sets `[hidden] { display: none; }`
+     but bootstrap.min.css set `[hidden] { display: none !important; }`
+     so we also need the `!important` here to be able to override the
+     default hidden behavior on the sphinx rendered scikit-learn.org.
+     See: https://github.com/scikit-learn/scikit-learn/issues/21755 */
+  display: inline-block !important;
+  position: relative;
+}
+
+.sk-global div.sk-text-repr-fallback {
+  display: none;
+}
+
+div.sk-parallel-item,
+div.sk-serial,
+div.sk-item {
+  /* draw centered vertical line to link estimators */
+  background-image: linear-gradient(var(--sklearn-color-text-on-default-background), var(--sklearn-color-text-on-default-background));
+  background-size: 2px 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+/* Parallel-specific style estimator block */
+
+.sk-global div.sk-parallel-item::after {
+  content: "";
+  width: 100%;
+  border-bottom: 2px solid var(--sklearn-color-text-on-default-background);
+  flex-grow: 1;
+}
+
+.sk-global div.sk-parallel {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background-color: var(--sklearn-color-background);
+  position: relative;
+}
+
+.sk-global div.sk-parallel-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-global div.sk-parallel-item:first-child::after {
+  align-self: flex-end;
+  width: 50%;
+}
+
+.sk-global div.sk-parallel-item:last-child::after {
+  align-self: flex-start;
+  width: 50%;
+}
+
+.sk-global div.sk-parallel-item:only-child::after {
+  width: 0;
+}
+
+/* Serial-specific style estimator block */
+
+.sk-global div.sk-serial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--sklearn-color-background);
+  padding-right: 1em;
+  padding-left: 1em;
+}
+
+
+/* Toggleable style: style used for estimator/Pipeline/ColumnTransformer box that is
+clickable and can be expanded/collapsed.
+- Pipeline and ColumnTransformer use this feature and define the default style
+- Estimators will overwrite some part of the style using the `sk-estimator` class
+*/
+
+/* Pipeline and ColumnTransformer style (default) */
+
+.sk-global div.sk-toggleable {
+  /* Default theme specific background. It is overwritten whether we have a
+  specific estimator or a Pipeline/ColumnTransformer */
+  background-color: var(--sklearn-color-background);
+}
+
+/* Toggleable label */
+.sk-global label.sk-toggleable__label {
+  cursor: pointer;
+  display: flex;
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0.5em;
+  box-sizing: border-box;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+.sk-global label.sk-toggleable__label .caption {
+  font-size: 0.6rem;
+  font-weight: lighter;
+  color: var(--sklearn-color-text-muted);
+}
+
+.sk-global label.sk-toggleable__label-arrow:before {
+  /* Arrow on the left of the label */
+  content: "▸";
+  float: left;
+  margin-right: 0.25em;
+  color: var(--sklearn-color-icon);
+}
+
+.sk-global label.sk-toggleable__label-arrow:hover:before {
+  color: var(--sklearn-color-text);
+}
+
+/* Toggleable content - dropdown */
+
+.sk-global div.sk-toggleable__content {
+  display: none;
+  text-align: left;
+  /* unfitted */
+  background-color: var(--sklearn-color-unfitted-level-0);
+}
+
+.sk-global div.sk-toggleable__content.fitted {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-0);
+}
+
+.sk-global div.sk-toggleable__content pre {
+  margin: 0.2em;
+  border-radius: 0.25em;
+  color: var(--sklearn-color-text);
+  /* unfitted */
+  background-color: var(--sklearn-color-unfitted-level-0);
+}
+
+.sk-global div.sk-toggleable__content.fitted pre {
+  /* unfitted */
+  background-color: var(--sklearn-color-fitted-level-0);
+}
+
+.sk-global input.sk-toggleable__control:checked~div.sk-toggleable__content {
+  /* Expand drop-down */
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.sk-global input.sk-toggleable__control:checked~label.sk-toggleable__label-arrow:before {
+  content: "▾";
+}
+
+/* Pipeline/ColumnTransformer-specific style */
+
+.sk-global div.sk-label input.sk-toggleable__control:checked~label.sk-toggleable__label {
+  color: var(--sklearn-color-text);
+  background-color: var(--sklearn-color-unfitted-level-2);
+}
+
+.sk-global div.sk-label.fitted input.sk-toggleable__control:checked~label.sk-toggleable__label {
+  background-color: var(--sklearn-color-fitted-level-2);
+}
+
+/* Estimator-specific style */
+
+/* Colorize estimator box */
+.sk-global div.sk-estimator input.sk-toggleable__control:checked~label.sk-toggleable__label {
+  /* unfitted */
+  background-color: var(--sklearn-color-unfitted-level-2);
+}
+
+.sk-global div.sk-estimator.fitted input.sk-toggleable__control:checked~label.sk-toggleable__label {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-2);
+}
+
+.sk-global div.sk-label label.sk-toggleable__label,
+.sk-global div.sk-label label {
+  /* The background is the default theme color */
+  color: var(--sklearn-color-text-on-default-background);
+}
+
+/* On hover, darken the color of the background */
+.sk-global div.sk-label:hover label.sk-toggleable__label {
+  color: var(--sklearn-color-text);
+  background-color: var(--sklearn-color-unfitted-level-2);
+}
+
+/* Label box, darken color on hover, fitted */
+.sk-global div.sk-label.fitted:hover label.sk-toggleable__label.fitted {
+  color: var(--sklearn-color-text);
+  background-color: var(--sklearn-color-fitted-level-2);
+}
+
+/* Estimator label */
+
+.sk-global div.sk-label label {
+  font-family: monospace;
+  font-weight: bold;
+  line-height: 1.2em;
+}
+
+.sk-global div.sk-label-container {
+  text-align: center;
+}
+
+/* Estimator-specific */
+.sk-global div.sk-estimator {
+  font-family: monospace;
+  border: 1px dotted var(--sklearn-color-border-box);
+  border-radius: 0.25em;
+  box-sizing: border-box;
+  margin-bottom: 0.5em;
+  /* unfitted */
+  background-color: var(--sklearn-color-unfitted-level-0);
+}
+
+.sk-global div.sk-estimator.fitted {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-0);
+}
+
+/* on hover */
+.sk-global div.sk-estimator:hover {
+  /* unfitted */
+  background-color: var(--sklearn-color-unfitted-level-2);
+}
+
+.sk-global div.sk-estimator.fitted:hover {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-2);
+}
+
+/* Specification for estimator info (e.g. "i" and "?") */
+
+/* Common style for "i" and "?" */
+
+.sk-estimator-doc-link,
+a:link.sk-estimator-doc-link,
+a:visited.sk-estimator-doc-link {
+  float: right;
+  font-size: smaller;
+  line-height: 1em;
+  font-family: monospace;
+  background-color: var(--sklearn-color-unfitted-level-0);
+  border-radius: 1em;
+  height: 1em;
+  width: 1em;
+  text-decoration: none !important;
+  margin-left: 0.5em;
+  text-align: center;
+  /* unfitted */
+  border: var(--sklearn-color-unfitted-level-3) 1pt solid;
+  color: var(--sklearn-color-unfitted-level-3);
+}
+
+.sk-estimator-doc-link.fitted,
+a:link.sk-estimator-doc-link.fitted,
+a:visited.sk-estimator-doc-link.fitted {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-0);
+  border: var(--sklearn-color-fitted-level-3) 1pt solid;
+  color: var(--sklearn-color-fitted-level-3);
+}
+
+/* On hover */
+div.sk-estimator:hover .sk-estimator-doc-link:hover,
+.sk-estimator-doc-link:hover,
+div.sk-label-container:hover .sk-estimator-doc-link:hover,
+.sk-estimator-doc-link:hover {
+  /* unfitted */
+  background-color: var(--sklearn-color-unfitted-level-3);
+  border: var(--sklearn-color-fitted-level-0) 1pt solid;
+  color: var(--sklearn-color-unfitted-level-0);
+  text-decoration: none;
+}
+
+div.sk-estimator.fitted:hover .sk-estimator-doc-link.fitted:hover,
+.sk-estimator-doc-link.fitted:hover,
+div.sk-label-container:hover .sk-estimator-doc-link.fitted:hover,
+.sk-estimator-doc-link.fitted:hover {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-3);
+  border: var(--sklearn-color-fitted-level-0) 1pt solid;
+  color: var(--sklearn-color-fitted-level-0);
+  text-decoration: none;
+}
+
+/* Span, style for the box shown on hovering the info icon */
+.sk-estimator-doc-link span {
+  display: none;
+  z-index: 9999;
+  position: relative;
+  font-weight: normal;
+  right: .2ex;
+  padding: .5ex;
+  margin: .5ex;
+  width: min-content;
+  min-width: 20ex;
+  max-width: 50ex;
+  color: var(--sklearn-color-text);
+  box-shadow: 2pt 2pt 4pt #999;
+  /* unfitted */
+  background: var(--sklearn-color-unfitted-level-0);
+  border: .5pt solid var(--sklearn-color-unfitted-level-3);
+}
+
+.sk-estimator-doc-link.fitted span {
+  /* fitted */
+  background: var(--sklearn-color-fitted-level-0);
+  border: var(--sklearn-color-fitted-level-3);
+}
+
+.sk-estimator-doc-link:hover span {
+  display: block;
+}
+
+/* "?"-specific style due to the `<a>` HTML tag */
+
+.sk-global a.estimator_doc_link {
+  float: right;
+  font-size: 1rem;
+  line-height: 1em;
+  font-family: monospace;
+  background-color: var(--sklearn-color-unfitted-level-0);
+  border-radius: 1rem;
+  height: 1rem;
+  width: 1rem;
+  text-decoration: none;
+  /* unfitted */
+  color: var(--sklearn-color-unfitted-level-1);
+  border: var(--sklearn-color-unfitted-level-1) 1pt solid;
+}
+
+.sk-global a.estimator_doc_link.fitted {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-0);
+  border: var(--sklearn-color-fitted-level-1) 1pt solid;
+  color: var(--sklearn-color-fitted-level-1);
+}
+
+/* On hover */
+.sk-global a.estimator_doc_link:hover {
+  /* unfitted */
+  background-color: var(--sklearn-color-unfitted-level-3);
+  color: var(--sklearn-color-background);
+  text-decoration: none;
+}
+
+.sk-global a.estimator_doc_link.fitted:hover {
+  /* fitted */
+  background-color: var(--sklearn-color-fitted-level-3);
+}
+
+.sk-top-container.sk-global {
+  /* pydata-sphinx-theme hides overflow, so scrolling is disabled.
+   We need to set it to !important and add tabindex="0" in the HTML
+   to allow keyboard-only users to navigate the display. */
+  overflow-x: scroll !important;
+  max-width: 100%;
+}
+
+.estimator-table {
+    font-family: monospace;
+}
+
+.estimator-table summary {
+    padding: .5rem;
+    cursor: pointer;
+}
+
+.estimator-table summary::marker {
+    font-size: 0.7rem;
+}
+
+.estimator-table details[open] {
+    padding-left: 0.1rem;
+    padding-right: 0.1rem;
+    padding-bottom: 0.3rem;
+}
+
+.estimator-table .parameters-table {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 0;
+}
+
+.estimator-table .parameters-table tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.estimator-table .parameters-table tr:nth-child(even) {
+    background-color: #f6f6f6;
+}
+
+.estimator-table .parameters-table tr:hover td {
+    background-color: #e0e0e0;
+}
+
+.estimator-table table :is(td, th) {
+    border: 1px solid rgba(106, 105, 104, 0.232);
+}
+
+/*
+    `table td`is set in notebook with right text-align.
+    We need to overwrite it.
+*/
+.estimator-table table td.param {
+    text-align: left;
+    position: relative;
+    padding: 0;
+}
+
+.user-set td {
+    color:rgb(255, 94, 0);
+    text-align: left !important;
+}
+
+.user-set td.value {
+    color:rgb(255, 94, 0);
+    background-color: transparent;
+}
+
+.default td, .estimator-table th {
+    color: black;
+    text-align: left !important;
+}
+
+.user-set td i,
+.default td i {
+    color: black;
+}
+
+td.fitted-att-type {
+    white-space: preserve nowrap;
+}
+
+/*
+    Styles for parameter documentation links
+    We need styling for visited so jupyter doesn't overwrite it
+*/
+a.param-doc-link,
+a.param-doc-link:link,
+a.param-doc-link:visited {
+    text-decoration: underline dashed;
+    text-underline-offset: .3em;
+    color: inherit;
+    display: block;
+    padding: .5em;
+}
+
+@supports(anchor-name: --doc-link) {
+    a.param-doc-link,
+    a.param-doc-link:link,
+    a.param-doc-link:visited {
+    anchor-name: --doc-link;
+    }
+}
+
+/* "hack" to make the entire area of the cell containing the link clickable */
+a.param-doc-link::before {
+    position: absolute;
+    content: "";
+    inset: 0;
+}
+
+.param-doc-description {
+    display: none;
+    position: absolute;
+    z-index: 9999;
+    left: 0;
+    padding: .5ex;
+    margin-left: 1.5em;
+    color: var(--sklearn-color-text);
+    box-shadow: .3em .3em .4em #999;
+    width: max-content;
+    text-align: left;
+    max-height: 10em;
+    overflow-y: auto;
+
+    /* unfitted */
+    background: var(--sklearn-color-unfitted-level-0);
+    border: thin solid var(--sklearn-color-unfitted-level-3);
+}
+
+@supports(position-area: center right) {
+    .param-doc-description {
+    position-area: center right;
+    position: fixed;
+    margin-left: 0;
+    }
+}
+
+/* Fitted state for parameter tooltips */
+.fitted .param-doc-description {
+    /* fitted */
+    background: var(--sklearn-color-fitted-level-0);
+    border: thin solid var(--sklearn-color-fitted-level-3);
+}
+
+.param-doc-link:hover .param-doc-description {
+    display: block;
+}
+
+.copy-paste-icon {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDggNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNy4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjUgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTIwOCAwTDMzMi4xIDBjMTIuNyAwIDI0LjkgNS4xIDMzLjkgMTQuMWw2Ny45IDY3LjljOSA5IDE0LjEgMjEuMiAxNC4xIDMzLjlMNDQ4IDMzNmMwIDI2LjUtMjEuNSA0OC00OCA0OGwtMTkyIDBjLTI2LjUgMC00OC0yMS41LTQ4LTQ4bDAtMjg4YzAtMjYuNSAyMS41LTQ4IDQ4LTQ4ek00OCAxMjhsODAgMCAwIDY0LTY0IDAgMCAyNTYgMTkyIDAgMC0zMiA2NCAwIDAgNDhjMCAyNi41LTIxLjUgNDgtNDggNDhMNDggNTEyYy0yNi41IDAtNDgtMjEuNS00OC00OEwwIDE3NmMwLTI2LjUgMjEuNS00OCA0OC00OHoiLz48L3N2Zz4=);
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+    background-position: 0;
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    background-color: transparent;
+}
+
+.copy-paste-icon:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+}
+
+.features {
+  font-family: monospace;
+  cursor: pointer;
+  background-color: var(--sklearn-color-unfitted-level-0);
+  border: 1px dotted var(--sklearn-color-border-box);
+  border-radius: .20em;
+  margin-bottom: 0.5em;
+  font-size: inherit; /* Needed for jupyter */
+}
+
+.features.fitted {
+  background-color: var(--sklearn-color-fitted-level-0);
+}
+
+.features summary {
+  cursor: pointer;
+  display: flex;
+  margin-bottom: 0;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: .25em;
+}
+
+.features details[open] > summary {
+  color: var(--sklearn-color-text);
+  background-color: var(--sklearn-color-unfitted-level-2);
+  border-radius: .20em 0 0 0;
+}
+
+.features.fitted details[open] > summary {
+  background-color: var(--sklearn-color-fitted-level-2);
+  border-radius: .20em 0 0 0;
+}
+
+.features details > summary .arrow::before {
+  content: "▸";
+  color: grey;
+}
+
+.features details[open] > summary .arrow::before {
+  content: "▾";
+}
+
+.features details:hover > summary {
+  margin: 0;
+  background-color: var(--sklearn-color-unfitted-level-2);
+}
+
+.features.fitted details:hover > summary {
+  margin: 0;
+  background-color: var(--sklearn-color-fitted-level-2);
+}
+
+.features .features-container {
+  max-height: 10em;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: .25em 0.1rem;
+  background-color: var(--sklearn-color-unfitted-level-0);
+  border-radius: 0 0 .5em .5em;
+}
+
+.features.fitted .features-container {
+  background-color: var(--sklearn-color-fitted-level-0);
+}
+
+.features .image-container {
+  block-size: 1em;
+  inline-size: 1em;
+  padding: 0;
+  margin: 0%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.features .copy-paste-icon {
+  background-size: 1em 1em;
+  width: 1em;
+  height: 1em;
+  filter: grayscale(100%) opacity(60%);
+}
+
+.features .features-container table {
+  width: 100%;
+  margin: 0.01em;
+}
+
+.features .features-container table tr:nth-child(odd) {
+  background-color: #fff;
+}
+
+.features .features-container table tr:nth-child(even) {
+  background-color: #f6f6f6;
+}
+
+.features .features-container table tr:hover {
+  background-color: #e0e0e0;
+}
+
+.features .features-container table {
+  table-layout: inherit;
+}
+
+.features .features-container table td {
+  text-align: left;
+  padding: 0 0.5em;
+  border: 1px solid rgba(106, 105, 104, 0.232);
+  white-space: nowrap;
+  color: var(--sklearn-color-text);
+}
+
+.total_features {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5em;
+}
+</style><body><div id="sk-container-id-1" tabindex="0" class="sk-top-container sk-global"><div class="sk-text-repr-fallback"><pre>GLM(
+    observation_model=PoissonObservations(),
+    inverse_link_function=exp,
+    regularizer=Lasso(),
+    regularizer_strength=0.1,
+    fit_intercept=True,
+    solver_name=&#x27;ProximalLBFGS&#x27;
+)</pre><b>In a Jupyter environment, please rerun this cell to show the HTML representation or trust the notebook. <br />On GitHub, the HTML representation is unable to render, please try loading this page with nbviewer.org.</b></div><div class="sk-container" hidden><div class="sk-item"><div class="sk-estimator fitted sk-toggleable"><input class="sk-toggleable__control sk-hidden--visually sk-global" id="sk-estimator-id-1" type="checkbox" checked><label for="sk-estimator-id-1" class="sk-toggleable__label fitted sk-toggleable__label-arrow"><div><div>GLM</div></div><div><span class="sk-estimator-doc-link fitted">i<span>Fitted</span></span></div></label><div class="sk-toggleable__content fitted" data-param-prefix="">
+        <div class="estimator-table">
+            <details>
+                <summary>Parameters</summary>
+                <table class="parameters-table">
+                  <tbody>
+                    
+        <tr class="user-set">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy observation_model to clipboard"
+                 onclick="copyToClipboard('observation_model',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">observation_model</td>
+            <td class="value">PoissonObservations()</td>
+        </tr>
+    
+
+        <tr class="user-set">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy inverse_link_function to clipboard"
+                 onclick="copyToClipboard('inverse_link_function',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">inverse_link_function</td>
+            <td class="value">&lt;function exp...x7f77547f8720&gt;</td>
+        </tr>
+    
+
+        <tr class="user-set">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy regularizer to clipboard"
+                 onclick="copyToClipboard('regularizer',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">regularizer</td>
+            <td class="value">Lasso()</td>
+        </tr>
+    
+
+        <tr class="user-set">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy regularizer_strength to clipboard"
+                 onclick="copyToClipboard('regularizer_strength',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">regularizer_strength</td>
+            <td class="value">0.1</td>
+        </tr>
+    
+
+        <tr class="user-set">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy fix_params to clipboard"
+                 onclick="copyToClipboard('fix_params',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">fix_params</td>
+            <td class="value">{&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}</td>
+        </tr>
+    
+
+        <tr class="user-set">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy solver_name to clipboard"
+                 onclick="copyToClipboard('solver_name',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">solver_name</td>
+            <td class="value">&#x27;ProximalLBFGS&#x27;</td>
+        </tr>
+    
+
+        <tr class="user-set">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy solver_kwargs to clipboard"
+                 onclick="copyToClipboard('solver_kwargs',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">solver_kwargs</td>
+            <td class="value">{}</td>
+        </tr>
+    
+
+        <tr class="default">
+            <td><button type="button" class="copy-paste-icon"
+                 aria-label="Copy fit_intercept to clipboard"
+                 onclick="copyToClipboard('fit_intercept',
+                          this.parentElement.nextElementSibling)"
+            ></button></td>
+            <td class="param">fit_intercept</td>
+            <td class="value">True</td>
+        </tr>
+    
+                  </tbody>
+                </table>
+            </details>
+        </div>
+    
+        <div class="estimator-table">
+            <details>
+                <summary>Fitted attributes</summary>
+                <table class="parameters-table">
+                    <tbody>
+                        <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Value</th>
+                        </tr>
+                        
+       <tr class="default">
+           <td class="param"><a class="param-doc-link" style="text-decoration:none;">aux_</a></td>
+           <td class="fitted-att-type">NoneType</td>
+           <td>None</td>
+
+
+       </tr>
+    
+
+       <tr class="default">
+           <td class="param"><a class="param-doc-link" style="text-decoration:none;">coef_</a></td>
+           <td class="fitted-att-type">NoneType</td>
+           <td>None</td>
+
+
+       </tr>
+    
+
+       <tr class="default">
+           <td class="param"><a class="param-doc-link" style="text-decoration:none;">dof_resid_</a></td>
+           <td class="fitted-att-type">NoneType</td>
+           <td>None</td>
+
+
+       </tr>
+    
+
+       <tr class="default">
+           <td class="param"><a class="param-doc-link" style="text-decoration:none;">intercept_</a></td>
+           <td class="fitted-att-type">NoneType</td>
+           <td>None</td>
+
+
+       </tr>
+    
+
+       <tr class="default">
+           <td class="param"><a class="param-doc-link" style="text-decoration:none;">scale_</a></td>
+           <td class="fitted-att-type">NoneType</td>
+           <td>None</td>
+
+
+       </tr>
+    
+
+       <tr class="default">
+           <td class="param"><a class="param-doc-link" style="text-decoration:none;">solver_state_</a></td>
+           <td class="fitted-att-type">NoneType</td>
+           <td>None</td>
+
+
+       </tr>
+    
+                    </tbody>
+                </table>
+            </details>
+        </div>
+    </div></div></div></div></div><script>/*  Authors: The scikit-learn developers
+ SPDX-License-Identifier: BSD-3-Clause
+*/
+
+function copyToClipboard(text, element) {
+    // Get the parameter prefix from the closest toggleable content
+    const toggleableContent = element.closest('.sk-toggleable__content');
+    const paramPrefix = toggleableContent ? toggleableContent.dataset.paramPrefix : '';
+    const fullParamName = paramPrefix ? `${paramPrefix}${text}` : text;
+
+    const originalStyle = element.style;
+    const computedStyle = window.getComputedStyle(element);
+    const originalWidth = computedStyle.width;
+    const originalHTML = element.innerHTML.replace('Copied!', '');
+
+    navigator.clipboard.writeText(fullParamName)
+        .then(() => {
+            element.style.width = originalWidth;
+            element.style.color = 'green';
+            element.innerHTML = "Copied!";
+
+            setTimeout(() => {
+                element.innerHTML = originalHTML;
+                element.style = originalStyle;
+            }, 2000);
+        })
+        .catch(err => {
+            console.error('Failed to copy:', err);
+            element.style.color = 'red';
+            element.innerHTML = "Failed!";
+            setTimeout(() => {
+                element.innerHTML = originalHTML;
+                element.style = originalStyle;
+            }, 2000);
+        });
+    return false;
+}
+
+document.querySelectorAll('.copy-paste-icon').forEach(function(element) {
+    const toggleableContent = element.closest('.sk-toggleable__content');
+    const paramPrefix = toggleableContent ? toggleableContent.dataset.paramPrefix : '';
+
+    const parent = element.parentElement;
+    if (!parent || !parent.nextElementSibling) {
+        console.warn('Expected copy-paste icon is missing from the DOM structure');
+        return;
+    }
+
+    const paramName = element.parentElement.nextElementSibling
+        .textContent.trim().split(' ')[0];
+    const fullParamName = paramPrefix ? `${paramPrefix}${paramName}` : paramName;
+
+    element.setAttribute('title', fullParamName);
+});
+
+/**
+ * Copy the list of feature names formatted as a Python list.
+ *
+ * @param {HTMLElement} element - The copy button inside a `.features` block; its siblings
+ *   contain a `details` element and a table containing feature named.
+ * @returns {boolean} Always returns `false` so callers can prevent the default click behavior.
+ */
+function copyFeatureNamesToClipboard(element) {
+    var detailsElem = element.closest('.features').querySelector('details');
+    var wasOpen = detailsElem.open;
+    detailsElem.open = true;
+    var content = element.closest('.features').querySelector('tbody')
+                  .innerText.trim();
+    if (!wasOpen) detailsElem.open = false;
+    const rows = content.split('\n').map(row => `    "${row}"`);
+    const formattedText = `[\n${rows.join(',\n')},\n]`;
+    const originalHTML = element.innerHTML.replace('✔', '');
+    const originalStyle = element.style;
+    const copyMark = document.createElement('span');
+    copyMark.innerHTML = '✔';
+    copyMark.style.color = 'blue';
+    copyMark.style.fontSize = '1em';
+
+    navigator.clipboard.writeText(formattedText)
+        .then(() => {
+            element.style.display = 'none';
+            element.parentElement.appendChild(copyMark);
+
+            setTimeout(() => {
+                copyMark.remove();
+                element.innerHTML = originalHTML;
+                element.style = originalStyle;
+            }, 1000);
+        })
+        .catch(err => {
+            console.error('Failed to copy:', err);
+            element.style.color = 'orange';
+            element.innerHTML = "Failed!";
+            setTimeout(() => {
+                element.innerHTML = originalHTML;
+                element.style = originalStyle;
+            }, 1000);
+        });
+    return false;
+}
+/**
+ * Adapted from Skrub
+ * https://github.com/skrub-data/skrub/blob/403466d1d5d4dc76a7ef569b3f8228db59a31dc3/skrub/_reporting/_data/templates/report.js#L789
+ * @returns "light" or "dark"
+ */
+function detectTheme(element) {
+    const body = document.querySelector('body');
+
+    // Check VSCode theme
+    const themeKindAttr = body.getAttribute('data-vscode-theme-kind');
+    const themeNameAttr = body.getAttribute('data-vscode-theme-name');
+
+    if (themeKindAttr && themeNameAttr) {
+        const themeKind = themeKindAttr.toLowerCase();
+        const themeName = themeNameAttr.toLowerCase();
+
+        if (themeKind.includes("dark") || themeName.includes("dark")) {
+            return "dark";
+        }
+        if (themeKind.includes("light") || themeName.includes("light")) {
+            return "light";
+        }
+    }
+
+    // Check Jupyter theme
+    if (body.getAttribute('data-jp-theme-light') === 'false') {
+        return 'dark';
+    } else if (body.getAttribute('data-jp-theme-light') === 'true') {
+        return 'light';
+    }
+
+    // Guess based on a parent element's color
+    const color = window.getComputedStyle(element.parentNode, null).getPropertyValue('color');
+    const match = color.match(/^rgb\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)\s*$/i);
+    if (match) {
+        const [r, g, b] = [
+            parseFloat(match[1]),
+            parseFloat(match[2]),
+            parseFloat(match[3])
+        ];
+
+        // https://en.wikipedia.org/wiki/HSL_and_HSV#Lightness
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+
+        if (luma > 180) {
+            // If the text is very bright we have a dark theme
+            return 'dark';
+        }
+        if (luma < 75) {
+            // If the text is very dark we have a light theme
+            return 'light';
+        }
+        // Otherwise fall back to the next heuristic.
+    }
+
+    // Fallback to system preference
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+
+function forceTheme(elementId) {
+    const estimatorElement = document.querySelector(`#${elementId}`);
+    if (estimatorElement === null) {
+        console.error(`Element with id ${elementId} not found.`);
+    } else {
+        const theme = detectTheme(estimatorElement);
+        estimatorElement.classList.add(theme);
+    }
+}
+
+forceTheme('sk-container-id-1');</script></body></div></div>
+</div>
+</section>
+<section id="on-its-own">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">On its own</a><a class="headerlink" href="#on-its-own" title="Link to this heading">#</a></h3>
+<p>The methods take the parameters, a PyTree of arrays, and the strength. For example, the penalty of a set of parameters:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gaussian</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+
+<span class="n">lasso</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">Lasso</span><span class="p">()</span>
+<span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"coef"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"intercept"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+
+<span class="n">lasso</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">params</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(0.8, dtype=float64)
+</pre></div>
+</div>
+</div>
+</div>
+<p>For a guide to all the methods and attributes, see <a class="reference internal" href="#regularizers-methods"><span class="std std-ref">Methods</span></a> and <a class="reference internal" href="#regularizers-attributes"><span class="std std-ref">Attributes</span></a>.</p>
+</section>
+<section id="in-your-own-fit">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">In your own fit</a><a class="headerlink" href="#in-your-own-fit" title="Link to this heading">#</a></h3>
+<p>A NeMoS solver minimizes your loss plus the penalty of the regularizer.</p>
+<div class="info admonition">
+<p class="admonition-title">NeMoS solvers</p>
+<p>NeMoS solvers implement general-purpose nonlinear optimization of a loss, optionally penalized by a regularizer. Not every solver works with every regularizer: see <a class="reference internal" href="#regularizers-attributes"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">allowed_solvers</span></code></span></a>. See <a class="reference internal" href="solvers.html"><span class="std std-doc">Solvers</span></a> for more information.</p>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">least_squares</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">y</span> <span class="o">-</span> <span class="n">X</span> <span class="o">@</span> <span class="n">params</span><span class="p">[</span><span class="s2">"coef"</span><span class="p">]</span> <span class="o">-</span> <span class="n">params</span><span class="p">[</span><span class="s2">"intercept"</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">init_params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"coef"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="s2">"intercept"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">)}</span>
+
+<span class="n">solver_class</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">solvers</span><span class="o">.</span><span class="n">get_solver</span><span class="p">(</span><span class="n">lasso</span><span class="o">.</span><span class="n">default_solver</span><span class="p">)</span><span class="o">.</span><span class="n">implementation</span>
+
+<span class="c1"># Instantiate the solver by providing:</span>
+<span class="c1"># a loss, a regularizer, a strength and the initial parameters</span>
+<span class="n">solver</span> <span class="o">=</span> <span class="n">solver_class</span><span class="p">(</span>
+    <span class="n">least_squares</span><span class="p">,</span>
+    <span class="n">lasso</span><span class="p">,</span>
+    <span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">has_aux</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">init_params</span><span class="o">=</span><span class="n">init_params</span>
+<span class="p">)</span>
+
+<span class="c1"># Run the optimization (fit a Lasso regression)</span>
+<span class="c1"># X and y are passed to the loss internally</span>
+<span class="n">params</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">aux</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">init_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">params</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'coef': Array([-0.87134472,  0.        ,  0.        ,  0.78389638,  0.91367208,
+         0.        ,  0.        ,  0.        ], dtype=float64),
+ 'intercept': Array([-1.02679978], dtype=float64)}
+</pre></div>
+</div>
+</div>
+</div>
+<p>With a dict of parameters, the penalty applies to every leaf, including the intercept. To penalize only some of the parameters, see <a class="reference internal" href="#regularizers-choosing-what-to-regularize"><span class="std std-ref">Choosing what to regularize</span></a>.</p>
+<p>For a smooth penalty, such as Ridge, <a class="reference internal" href="#regularizers-penalized-loss"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">penalized_loss</span></code></span></a> returns an objective that any JAX optimizer can minimize, as in the <a class="reference internal" href="observation_models.html#obs-usage-own-fit"><span class="std std-ref">observation models usage</span></a>.</p>
+</section>
+</section>
+<section id="regularizers-background">
+<span id="background"></span><h2><a class="toc-backref" href="#id8" role="doc-backlink">Background</a><a class="headerlink" href="#regularizers-background" title="Link to this heading">#</a></h2>
+<section id="the-penalized-objective">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">The penalized objective</a><a class="headerlink" href="#the-penalized-objective" title="Link to this heading">#</a></h3>
+<p>Fitting a model minimizes the sum of a loss and a penalty,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}(\beta) = f(\beta) + P(\beta).\]</div>
+<p><span class="math notranslate nohighlight">\(f\)</span> is the model’s loss, which for a GLM is the negative log-likelihood of the observations. <span class="math notranslate nohighlight">\(P\)</span> is the penalty, a function of the parameters alone, defined by the regularizer.</p>
+</section>
+<section id="the-penalty-of-each-class">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">The penalty of each class</a><a class="headerlink" href="#the-penalty-of-each-class" title="Link to this heading">#</a></h3>
+<p>Every panel below gives <span class="math notranslate nohighlight">\(P\)</span> for a strength <span class="math notranslate nohighlight">\(\alpha\)</span> shared by all the coefficients. The strength can also be set per coefficient or per group, which the <a class="reference internal" href="../how_to_guide/finegrained_regularization.html#finegrained-regularization"><span class="std std-ref">per-parameter strengths guide</span></a> covers.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Ridge</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="math notranslate nohighlight">
+\[P(\beta) = \frac{\alpha}{2} \sum_i \beta_i^2\]</div>
+<p>Shrinks every coefficient towards zero without ever setting it to zero.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Lasso</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<div class="math notranslate nohighlight">
+\[P(\beta) = \alpha \sum_i |\beta_i|\]</div>
+<p>Can set coefficients exactly to zero, which selects a subset of the features.</p>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+ElasticNet</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="math notranslate nohighlight">
+\[P(\beta) = \alpha \sum_i \left[ \frac{1 - \lambda}{2} \beta_i^2 + \lambda |\beta_i| \right]\]</div>
+<p>The ratio <span class="math notranslate nohighlight">\(\lambda \in (0, 1]\)</span> splits the strength between the two norms: <span class="math notranslate nohighlight">\(\lambda = 1\)</span> is the Lasso, and as <span class="math notranslate nohighlight">\(\lambda\)</span> decreases the penalty approaches the Ridge. Strength and ratio are passed together as a tuple, <code class="docutils literal notranslate"><span class="pre">(strength,</span> <span class="pre">ratio)</span></code>.</p>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+GroupLasso</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
+<p>With the coefficients partitioned into groups <span class="math notranslate nohighlight">\(\beta_{(1)}, \dots, \beta_{(G)}\)</span>, where group <span class="math notranslate nohighlight">\(g\)</span> holds <span class="math notranslate nohighlight">\(p_g\)</span> of them,</p>
+<div class="math notranslate nohighlight">
+\[P(\beta) = \alpha \sum_{g=1}^{G} \sqrt{p_g} \, \lVert \beta_{(g)} \rVert_2\]</div>
+<p>The norm is not squared, so the penalty is non-differentiable where a whole group is zero: a group can be set to zero as a block, all of its coefficients at once. The <span class="math notranslate nohighlight">\(\sqrt{p_g}\)</span> factor makes the strength comparable across groups of different sizes. The partition is set by the <code class="docutils literal notranslate"><span class="pre">mask</span></code> attribute, and the strength is one value per group.</p>
+</div>
+<input id="sd-tab-item-4" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" for="sd-tab-item-4">
+UnRegularized</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<div class="math notranslate nohighlight">
+\[P(\beta) = 0\]</div>
+<p>The objective is the loss itself.</p>
+</div>
+</div>
+</section>
+<section id="regularizers-smooth-non-smooth">
+<span id="smooth-and-non-smooth-penalties"></span><h3><a class="toc-backref" href="#id11" role="doc-backlink">Smooth and non-smooth penalties</a><a class="headerlink" href="#regularizers-smooth-non-smooth" title="Link to this heading">#</a></h3>
+<p>The Ridge penalty is differentiable everywhere, so the penalized objective can be minimized by any gradient-based solver.</p>
+<p>The other penalties are not differentiable at zero, so a solver cannot use the gradient of <span class="math notranslate nohighlight">\(P\)</span>. One way to minimize such an objective is to take a gradient-based step on the smooth part <span class="math notranslate nohighlight">\(f\)</span>, and then apply to the updated parameters the <a class="reference external" href="https://en.wikipedia.org/wiki/Proximal_operator">proximal operator</a> of the penalty,</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{prox}_{s P}(x) = \underset{u}{\operatorname{argmin}} \; \frac{1}{2} \lVert u - x \rVert_2^2 + s \, P(u),\]</div>
+<p>with <span class="math notranslate nohighlight">\(s\)</span> the step size. Together, the two steps form one <a class="reference external" href="https://en.wikipedia.org/wiki/Proximal_gradient_method">proximal gradient</a> step,</p>
+<div class="math notranslate nohighlight">
+\[\beta_{k+1} = \operatorname{prox}_{s P}\left(\beta_k - s \nabla f(\beta_k)\right).\]</div>
+<p>Solvers like proximal gradient and proximal Newton iterate steps of this kind, with clever choices of step size, to converge to the optimal solution.</p>
+<p>For this reason a <code class="docutils literal notranslate"><span class="pre">Regularizer</span></code> implements two methods: one that penalizes a loss, used in smooth optimization, and one that returns the proximal operator of the penalty, used in non-smooth optimization.</p>
+</section>
+</section>
+<section id="regularizers-initialization">
+<span id="initialization"></span><h2><a class="toc-backref" href="#id12" role="doc-backlink">Initialization</a><a class="headerlink" href="#regularizers-initialization" title="Link to this heading">#</a></h2>
+<p>Most regularizers take no argument at initialization.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">nemos</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nmo</span>
+
+<span class="n">ridge</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">Ridge</span><span class="p">()</span>
+<span class="n">lasso</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">Lasso</span><span class="p">()</span>
+<span class="n">elastic_net</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">ElasticNet</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ridge</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lasso</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">elastic_net</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ridge()
+Lasso()
+ElasticNet()
+</pre></div>
+</div>
+</div>
+</div>
+<p>The strength is not set at initialization. It is an argument of the methods below, and a model passes down its own <code class="docutils literal notranslate"><span class="pre">regularizer_strength</span></code> when it calls them, so the same regularizer object can be used at any strength.</p>
+<p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.GroupLasso.html#nemos.regularizer.GroupLasso" title="nemos.regularizer.GroupLasso"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GroupLasso</span></code></span></a> takes the group structure as a mask, a pytree of arrays matching the parameters. A parameter leaf of shape <code class="docutils literal notranslate"><span class="pre">leaf.shape</span></code> has a mask leaf of shape <code class="docutils literal notranslate"><span class="pre">(n_groups,</span> <span class="pre">*leaf.shape)</span></code>, whose entry <code class="docutils literal notranslate"><span class="pre">[g,</span> <span class="pre">...]</span></code> is 1 if the coefficient belongs to group <code class="docutils literal notranslate"><span class="pre">g</span></code> and 0 otherwise.</p>
+<p>For a single array of five coefficients, the mask is one array of shape <code class="docutils literal notranslate"><span class="pre">(n_groups,</span> <span class="pre">5)</span></code>, one row per group.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># group 0 holds features 0 and 3, group 1 holds features 1, 2 and 4</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">mask</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">mask</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="n">group_lasso</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">GroupLasso</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
+<span class="n">group_lasso</span><span class="o">.</span><span class="n">mask</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array([[1., 0., 0., 1., 0.],
+       [0., 1., 1., 0., 1.]], dtype=float64)
+</pre></div>
+</div>
+</div>
+</div>
+<p>For a dict of arrays, the mask is a dict with the same keys. Every leaf has the same <code class="docutils literal notranslate"><span class="pre">n_groups</span></code> rows, so a group may collect coefficients from several leaves.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># parameters {"f1": array of 3, "f2": array of 2}</span>
+<span class="c1"># group 0 holds f1[0] and f2[1], group 1 holds f1[1], f1[2] and f2[0]</span>
+<span class="n">mask_tree</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"f1"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))}</span>
+<span class="n">mask_tree</span><span class="p">[</span><span class="s2">"f1"</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">mask_tree</span><span class="p">[</span><span class="s2">"f2"</span><span class="p">][</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">mask_tree</span><span class="p">[</span><span class="s2">"f1"</span><span class="p">][</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">mask_tree</span><span class="p">[</span><span class="s2">"f2"</span><span class="p">][</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">GroupLasso</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">mask_tree</span><span class="p">)</span><span class="o">.</span><span class="n">mask</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'f1': Array([[1., 0., 0.],
+        [0., 1., 1.]], dtype=float64),
+ 'f2': Array([[0., 1.],
+        [1., 0.]], dtype=float64)}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Each feature may belong to at most one group, and a feature left out of every row is unpenalized. Leaving the mask out is allowed too: it is then built from the parameters at fit time, one group per parameter leaf.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">jnp</span>
+
+<span class="n">nmo</span><span class="o">.</span><span class="n">regularizer</span><span class="o">.</span><span class="n">GroupLasso</span><span class="p">()</span><span class="o">.</span><span class="n">initialize_mask</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"f1"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{'f1': Array([[1., 1., 1.],
+        [0., 0., 0.]], dtype=float64),
+ 'f2': Array([[0., 0.],
+        [1., 1.]], dtype=float64)}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="regularizers-attributes">
+<span id="attributes"></span><h2><a class="toc-backref" href="#id13" role="doc-backlink">Attributes</a><a class="headerlink" href="#regularizers-attributes" title="Link to this heading">#</a></h2>
+<section id="allowed-solvers-and-default-solver">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">allowed_solvers</span></code> and <code class="docutils literal notranslate"><span class="pre">default_solver</span></code></a><a class="headerlink" href="#allowed-solvers-and-default-solver" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">allowed_solvers</span></code> lists the solvers a penalty can be minimized with.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Allowed solvers"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ridge:"</span><span class="p">,</span> <span class="n">ridge</span><span class="o">.</span><span class="n">allowed_solvers</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lasso:"</span><span class="p">,</span> <span class="n">lasso</span><span class="o">.</span><span class="n">allowed_solvers</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Allowed solvers
+Ridge: ('GradientDescent', 'BFGS', 'LBFGS', 'ProximalLBFGS', 'NonlinearCG', 'ProximalGradient', 'SVRG', 'ProxSVRG', 'Newton', 'ProximalNewton')
+Lasso: ('ProximalGradient', 'ProxSVRG', 'ProximalLBFGS', 'ProximalNewton')
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">default_solver</span></code> is the one the regularizer asks for when you do not name one. A model may override it: a <code class="docutils literal notranslate"><span class="pre">GLM</span></code> with a Ridge penalty uses <code class="docutils literal notranslate"><span class="pre">Newton</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Default solver"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ridge:"</span><span class="p">,</span> <span class="n">ridge</span><span class="o">.</span><span class="n">default_solver</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lasso:"</span><span class="p">,</span> <span class="n">lasso</span><span class="o">.</span><span class="n">default_solver</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Default solver
+Ridge: LBFGS
+Lasso: ProximalLBFGS
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="mask">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a><a class="headerlink" href="#mask" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.GroupLasso.html#nemos.regularizer.GroupLasso" title="nemos.regularizer.GroupLasso"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GroupLasso</span></code></span></a> stores the group structure as an attribute, which can be replaced after initialization. The new mask is validated on assignment: entries other than 0 and 1, and features assigned to more than one group, are rejected.</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">group_lasso</span><span class="o">.</span><span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>  <span class="c1"># every feature in both groups</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">group_lasso</span><span class="o">.</span><span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>  <span class="c1"># every feature in both groups</span>
+
+<span class="nn">File ~/venv/lib/python3.12/site-packages/nemos/regularizer.py:1066,</span> in <span class="ni">GroupLasso.mask</span><span class="nt">(self, mask)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1064</span> <span class="c1"># check mask if passed by user, else will be initialized later</span>
+<span class="g g-Whitespace">   </span><span class="mi">1065</span> <span class="k">if</span> <span class="n">mask</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="ne">-&gt; </span><span class="mi">1066</span>     <span class="n">mask</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cast_and_check_mask</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1067</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mask</span> <span class="o">=</span> <span class="n">mask</span>
+
+<span class="nn">File ~/venv/lib/python3.12/site-packages/nemos/regularizer.py:1202,</span> in <span class="ni">GroupLasso._cast_and_check_mask</span><span class="nt">(mask)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1198</span> <span class="n">multi_group_assignment</span> <span class="o">=</span> <span class="n">pytree_map_and_reduce</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1199</span>     <span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">jnp</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">any</span><span class="p">,</span> <span class="n">mask</span>
+<span class="g g-Whitespace">   </span><span class="mi">1200</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1201</span> <span class="k">if</span> <span class="n">multi_group_assignment</span><span class="p">:</span>
+<span class="ne">-&gt; </span><span class="mi">1202</span>     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1203</span>         <span class="s2">"Incorrect group assignment. Some of the features are assigned "</span>
+<span class="g g-Whitespace">   </span><span class="mi">1204</span>         <span class="s2">"to more than one group."</span>
+<span class="g g-Whitespace">   </span><span class="mi">1205</span>     <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1206</span> <span class="k">return</span> <span class="n">mask</span>
+
+<span class="ne">ValueError</span>: Incorrect group assignment. Some of the features are assigned to more than one group.
+</pre></div>
+</div>
+</div>
+</div>
+<p>The number of features the mask covers must match the parameters, which is checked when the penalty is built. The same mask cannot be reused across models with different numbers of features.</p>
+</section>
+</section>
+<section id="regularizers-methods">
+<span id="methods"></span><h2><a class="toc-backref" href="#id16" role="doc-backlink">Methods</a><a class="headerlink" href="#regularizers-methods" title="Link to this heading">#</a></h2>
+<p>The examples below penalize the mean squared difference between the observations and a linear prediction,</p>
+<div class="math notranslate nohighlight">
+\[f(\beta) = \frac{1}{N} \sum_{n=1}^{N} w_n \left( y_n - x_n^\top \beta \right)^2,\]</div>
+<p>with data generated from five coefficients, two of which are zero. The loss takes the data as positional arguments, and the per-sample weights <span class="math notranslate nohighlight">\(w_n\)</span> as a keyword argument, with <span class="math notranslate nohighlight">\(w_n = 1\)</span> by default.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>
+
+<span class="n">n_samples</span><span class="p">,</span> <span class="n">n_features</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">5</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="n">n_features</span><span class="p">))</span>
+<span class="n">beta_true</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">beta_true</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n_samples</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Weighted mean squared difference between observations and prediction."""</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">weights</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">X</span> <span class="o">@</span> <span class="n">beta</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="n">beta</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_features</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="penalty">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Penalty</a><a class="headerlink" href="#penalty" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Regularizer.html#nemos.regularizer.Regularizer.penalty_fn" title="nemos.regularizer.Regularizer.penalty_fn"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">penalty_fn</span></code></span></a> returns a function that evaluates <span class="math notranslate nohighlight">\(P\)</span> alone.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">penalty</span> <span class="o">=</span> <span class="n">ridge</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="n">penalty</span><span class="p">(</span><span class="n">beta_true</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(0.2625, dtype=float64)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="regularizers-penalized-loss">
+<span id="penalized-loss"></span><h3><a class="toc-backref" href="#id18" role="doc-backlink">Penalized loss</a><a class="headerlink" href="#regularizers-penalized-loss" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Regularizer.html#nemos.regularizer.Regularizer.penalized_loss" title="nemos.regularizer.Regularizer.penalized_loss"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">penalized_loss</span></code></span></a> takes <span class="math notranslate nohighlight">\(f\)</span> and returns <span class="math notranslate nohighlight">\(\mathcal{L} = f + P\)</span>, the objective written at the top of this page. <span class="math notranslate nohighlight">\(f\)</span> can be any loss with signature <code class="docutils literal notranslate"><span class="pre">loss(params,</span> <span class="pre">*args,</span> <span class="pre">**kwargs)</span></code> that returns a scalar, or a tuple <code class="docutils literal notranslate"><span class="pre">(scalar,</span> <span class="pre">aux)</span></code>, and the objective has the same signature. <code class="docutils literal notranslate"><span class="pre">params</span></code> can be any pytree of arrays: an array, a dict of arrays, or an <a class="reference external" href="https://docs.kidger.site/equinox/api/module/module/"><code class="docutils literal notranslate"><span class="pre">equinox.Module</span></code></a>, which can also restrict the penalty to some of its leaves (see <a class="reference internal" href="#regularizers-choosing-what-to-regularize"><span class="std std-ref">Choosing what to regularize</span></a>). <a class="reference internal" href="#regularizers-usage"><span class="std std-ref">Usage</span></a> shows a loss over a dict of parameters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">objective</span> <span class="o">=</span> <span class="n">ridge</span><span class="o">.</span><span class="n">penalized_loss</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"loss:      "</span><span class="p">,</span> <span class="n">loss</span><span class="p">(</span><span class="n">beta_true</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"objective: "</span><span class="p">,</span> <span class="n">objective</span><span class="p">(</span><span class="n">beta_true</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+
+<span class="c1"># keyword arguments are passed to the loss as well</span>
+<span class="n">weights</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"weighted:  "</span><span class="p">,</span> <span class="n">objective</span><span class="p">(</span><span class="n">beta_true</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">weights</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>loss:       0.009910238648010198
+objective:  0.27241023864801023
+weighted:   0.2955760780668053
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="proximal-operator">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Proximal operator</a><a class="headerlink" href="#proximal-operator" title="Link to this heading">#</a></h3>
+<p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Regularizer.html#nemos.regularizer.Regularizer.get_proximal_operator" title="nemos.regularizer.Regularizer.get_proximal_operator"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">get_proximal_operator</span></code></span></a> returns the proximal operator of the penalty, at the strength given. It is called as <code class="docutils literal notranslate"><span class="pre">prox(params,</span> <span class="pre">hyperparams,</span> <span class="pre">scaling)</span></code>: <code class="docutils literal notranslate"><span class="pre">scaling</span></code> multiplies the strength, and is the step size <span class="math notranslate nohighlight">\(s\)</span> in a <a class="reference internal" href="#regularizers-smooth-non-smooth"><span class="std std-ref">proximal gradient step</span></a>; <code class="docutils literal notranslate"><span class="pre">hyperparams</span></code> is ignored and exists to match the signature proximal solvers expect. It returns parameters with the same structure as <code class="docutils literal notranslate"><span class="pre">params</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">prox</span> <span class="o">=</span> <span class="n">lasso</span><span class="o">.</span><span class="n">get_proximal_operator</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="n">step</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">prox</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array([ 1.9, -0.9,  0. , -0. ,  0.4], dtype=float64)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Entries smaller than the strength are set to zero, and the others are shrunk by <code class="docutils literal notranslate"><span class="pre">0.1</span></code>. This is the soft-thresholding operator, the proximal operator of the <span class="math notranslate nohighlight">\(\ell_1\)</span> penalty.</p>
+</section>
+<section id="solver-compatibility">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">Solver compatibility</a><a class="headerlink" href="#solver-compatibility" title="Link to this heading">#</a></h3>
+<p>Models call <a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Regularizer.html#nemos.regularizer.Regularizer.check_solver" title="nemos.regularizer.Regularizer.check_solver"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">check_solver</span></code></span></a> before accepting a solver name, which raises if the name is not in <code class="docutils literal notranslate"><span class="pre">allowed_solvers</span></code>.</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lasso</span><span class="o">.</span><span class="n">check_solver</span><span class="p">(</span><span class="s2">"LBFGS"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">16</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">lasso</span><span class="o">.</span><span class="n">check_solver</span><span class="p">(</span><span class="s2">"LBFGS"</span><span class="p">)</span>
+
+<span class="nn">File ~/venv/lib/python3.12/site-packages/nemos/regularizer.py:277,</span> in <span class="ni">Regularizer.check_solver</span><span class="nt">(self, solver_name)</span>
+<span class="g g-Whitespace">    </span><span class="mi">275</span><span class="w"> </span><span class="sd">"""Raise an error if the given solver is not allowed."""</span>
+<span class="g g-Whitespace">    </span><span class="mi">276</span> <span class="k">if</span> <span class="n">solver_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allowed_solvers</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">277</span>     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">278</span>         <span class="sa">f</span><span class="s2">"The solver: </span><span class="si">{</span><span class="n">solver_name</span><span class="si">}</span><span class="s2"> is not allowed for "</span>
+<span class="g g-Whitespace">    </span><span class="mi">279</span>         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> regularization. Allowed solvers are "</span>
+<span class="g g-Whitespace">    </span><span class="mi">280</span>         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">allowed_solvers</span><span class="si">}</span><span class="s2">."</span>
+<span class="g g-Whitespace">    </span><span class="mi">281</span>         <span class="sa">f</span><span class="s2">"If </span><span class="si">{</span><span class="n">solver_name</span><span class="si">}</span><span class="s2"> is your implementation and is designed to be"</span>
+<span class="g g-Whitespace">    </span><span class="mi">282</span>         <span class="sa">f</span><span class="s2">"compatible with </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, register it with"</span>
+<span class="g g-Whitespace">    </span><span class="mi">283</span>         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.allow_solver(</span><span class="si">{</span><span class="n">solver_name</span><span class="si">}</span><span class="s2">)"</span>
+<span class="g g-Whitespace">    </span><span class="mi">284</span>     <span class="p">)</span>
+
+<span class="ne">ValueError</span>: The solver: LBFGS is not allowed for Lasso regularization. Allowed solvers are ('ProximalGradient', 'ProxSVRG', 'ProximalLBFGS', 'ProximalNewton').If LBFGS is your implementation and is designed to becompatible with Lasso, register it withLasso.allow_solver(LBFGS)
+</pre></div>
+</div>
+</div>
+</div>
+<p>A solver of your own is declared compatible with <a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Regularizer.html#nemos.regularizer.Regularizer.allow_solver" title="nemos.regularizer.Regularizer.allow_solver"><span class="xref myst py py-meth"><code class="docutils literal notranslate"><span class="pre">allow_solver</span></code></span></a>, which adds its name to the class-level list. See the <a class="reference internal" href="../how_to_guide/custom_solvers.html"><span class="std std-doc">custom solver guide</span></a> for how to write one.</p>
+</section>
+</section>
+<section id="regularizers-choosing-what-to-regularize">
+<span id="choosing-what-to-regularize"></span><h2><a class="toc-backref" href="#id21" role="doc-backlink">Choosing what to regularize</a><a class="headerlink" href="#regularizers-choosing-what-to-regularize" title="Link to this heading">#</a></h2>
+<p>If you define your parameters as an object of type <a class="reference external" href="https://docs.kidger.site/equinox/api/module/module/"><code class="docutils literal notranslate"><span class="pre">equinox.Module</span></code></a>, a type of PyTree, you can specify which subset of the parameter tree is regularized.</p>
+<p>All you need to do is implement a <code class="docutils literal notranslate"><span class="pre">regularizable_subtrees</span></code> method for your parameter object. This method receives no inputs and returns a list of selector functions. Each function takes in the parameter object and returns the sub-tree of parameters to be regularized. Below is a concrete example.</p>
+<section id="example-ridge-regularized-linear-regression">
+<h3><a class="toc-backref" href="#id22" role="doc-backlink">Example: ridge regularized linear regression</a><a class="headerlink" href="#example-ridge-regularized-linear-regression" title="Link to this heading">#</a></h3>
+<p>Fitting a ridge regression and penalizing the coefficients only is a common case: it is what scikit-learn and NeMoS do by default, since the intercept sets the baseline of the prediction, and shrinking it towards zero would bias it.</p>
+<p>Let’s use this as a concrete use-case to show how <code class="docutils literal notranslate"><span class="pre">regularizable_subtrees</span></code> works: we want to regularize the least-square loss of a linear regression with a ridge penalty, applied to the coefficients only, and not to the intercept.</p>
+<p>To do so, we define a custom parameter object of type <code class="docutils literal notranslate"><span class="pre">equinox.Module</span></code>, and equip it with the <code class="docutils literal notranslate"><span class="pre">regularizable_subtrees</span></code> method.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">equinox</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">eqx</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">jax</span><span class="w"> </span><span class="kn">import</span> <span class="n">Array</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LinRegParams</span><span class="p">(</span><span class="n">eqx</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="n">coef</span><span class="p">:</span> <span class="n">Array</span>
+    <span class="n">intercept</span><span class="p">:</span> <span class="n">Array</span>
+
+    <span class="c1"># returns a list of functions selecting the parameters to be regularized</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">regularizable_subtrees</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">coef</span><span class="p">]</span>
+
+<span class="c1"># least-squares loss compatible with PyTree coef</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">loss_eqx_params</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">coef</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">tree</span><span class="o">.</span><span class="n">leaves</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">coef</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">jnp</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">y</span> <span class="o">-</span> <span class="n">X</span> <span class="o">@</span> <span class="n">coef</span> <span class="o">-</span> <span class="n">params</span><span class="o">.</span><span class="n">intercept</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="note admonition">
+<p class="admonition-title">Static method</p>
+<p>A static method is a method that doesn’t depend on the class instance or the class itself.</p>
+</div>
+<section id="penalty-function">
+<h4>Penalty function<a class="headerlink" href="#penalty-function" title="Link to this heading">#</a></h4>
+<p>The penalty is computed on the coefficients alone, with no contribution from the intercept.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eqx_params</span> <span class="o">=</span> <span class="n">LinRegParams</span><span class="p">(</span><span class="n">coef</span><span class="o">=</span><span class="n">beta_true</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+
+<span class="c1"># hard-coded ridge on the coefficients only</span>
+<span class="n">hardcoded_ridge</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">coef</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># evaluate the penalty using the Ridge regularizer applied</span>
+<span class="c1"># to the custom parameter object</span>
+<span class="n">penalty_val</span> <span class="o">=</span> <span class="n">ridge</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">eqx_params</span><span class="p">)</span>
+
+<span class="c1"># check that only the coefficients contribute to the penalty</span>
+<span class="n">penalty_val</span> <span class="o">==</span> <span class="n">hardcoded_ridge</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(True, dtype=bool)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Setting the coefficients to zero therefore results in a penalty of zero.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">zero_coef</span> <span class="o">=</span> <span class="n">LinRegParams</span><span class="p">(</span><span class="n">coef</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">beta_true</span><span class="p">),</span> <span class="n">intercept</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+<span class="n">ridge</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">zero_coef</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">zero_coef</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(0., dtype=float64)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id1">
+<h4>Penalized loss<a class="headerlink" href="#id1" title="Link to this heading">#</a></h4>
+<p>The <code class="docutils literal notranslate"><span class="pre">penalized_loss</span></code> method adds the ridge contribution of the coefficients only.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">penalized</span> <span class="o">=</span> <span class="n">ridge</span><span class="o">.</span><span class="n">penalized_loss</span><span class="p">(</span><span class="n">loss_eqx_params</span><span class="p">,</span> <span class="n">eqx_params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"penalized loss:        "</span><span class="p">,</span> <span class="n">penalized</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"adding ridge manually: "</span><span class="p">,</span>
+    <span class="n">loss_eqx_params</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">coef</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>penalized loss:         1.2507666603051448
+adding ridge manually:  1.2507666603051448
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h4>Proximal operator<a class="headerlink" href="#id2" title="Link to this heading">#</a></h4>
+<p>The proximal operator returns the same container, with the coefficients shrunk and the intercept unchanged.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">shrunk</span> <span class="o">=</span> <span class="n">lasso</span><span class="o">.</span><span class="n">get_proximal_operator</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"original coef: </span><span class="si">{</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">coef</span><span class="si">}</span><span class="s2"> - original intercept: </span><span class="si">{</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">intercept</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shrunk coef:   </span><span class="si">{</span><span class="n">shrunk</span><span class="o">.</span><span class="n">coef</span><span class="si">}</span><span class="s2"> - shrunk intercept:   </span><span class="si">{</span><span class="n">shrunk</span><span class="o">.</span><span class="n">intercept</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>original coef: [ 2.  -1.   0.   0.   0.5] - original intercept: 1.0
+shrunk coef:   [ 1.5 -0.5  0.   0.   0. ] - shrunk intercept:   1.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>Nothing stops us from being even more specific: we can split the coefficients into two groups and change the selector function to penalize one group only, leaving the other unregularized.</p>
+<p>We store the coefficients in a dictionary of arrays with keys <code class="docutils literal notranslate"><span class="pre">&quot;f1&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;f2&quot;</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">GroupedLinRegParams</span><span class="p">(</span><span class="n">eqx</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="n">coef</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Array</span><span class="p">]</span>
+    <span class="n">intercept</span><span class="p">:</span> <span class="n">Array</span>
+
+    <span class="c1"># returns a list of functions selecting the parameters to be regularized</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">regularizable_subtrees</span><span class="p">():</span>
+        <span class="k">return</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">coef</span><span class="p">[</span><span class="s2">"f1"</span><span class="p">]]</span>
+
+<span class="n">beta_tree_true</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"f1"</span><span class="p">:</span> <span class="n">beta_true</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="n">beta_true</span><span class="p">[</span><span class="mi">3</span><span class="p">:]}</span>
+<span class="n">eqx_params</span> <span class="o">=</span> <span class="n">GroupedLinRegParams</span><span class="p">(</span><span class="n">coef</span><span class="o">=</span><span class="n">beta_tree_true</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, if we apply the penalty function to this new parameter object, we can confirm that only the <code class="docutils literal notranslate"><span class="pre">&quot;f1&quot;</span></code> subset of the coefficients is penalized.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hard_coded_f1_penalty</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">coef</span><span class="p">[</span><span class="s2">"f1"</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">penalty_val</span> <span class="o">=</span> <span class="n">ridge</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">eqx_params</span><span class="p">)</span>
+
+<span class="n">hard_coded_f1_penalty</span> <span class="o">==</span> <span class="n">penalty_val</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(True, dtype=bool)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The same is true for the penalized loss.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">penalized</span> <span class="o">=</span> <span class="n">ridge</span><span class="o">.</span><span class="n">penalized_loss</span><span class="p">(</span><span class="n">loss_eqx_params</span><span class="p">,</span> <span class="n">eqx_params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"penalized loss:        "</span><span class="p">,</span> <span class="n">penalized</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="s2">"adding ridge manually: "</span><span class="p">,</span>
+    <span class="n">loss_eqx_params</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">jnp</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">coef</span><span class="p">[</span><span class="s2">"f1"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>penalized loss:         1.2382666603051447
+adding ridge manually:  1.2382666603051447
+</pre></div>
+</div>
+</div>
+</div>
+<p>The proximal operator also applies to the <code class="docutils literal notranslate"><span class="pre">&quot;f1&quot;</span></code> group only: <code class="docutils literal notranslate"><span class="pre">&quot;f2&quot;</span></code> is not shrunk.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">shrunk</span> <span class="o">=</span> <span class="n">lasso</span><span class="o">.</span><span class="n">get_proximal_operator</span><span class="p">(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)(</span><span class="n">eqx_params</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"original coef: </span><span class="si">{</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">coef</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"original intercept: </span><span class="si">{</span><span class="n">eqx_params</span><span class="o">.</span><span class="n">intercept</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shrunk coef:   </span><span class="si">{</span><span class="n">shrunk</span><span class="o">.</span><span class="n">coef</span><span class="si">}</span><span class="s2"> - shrunk intercept:   </span><span class="si">{</span><span class="n">shrunk</span><span class="o">.</span><span class="n">intercept</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>original coef: {'f1': Array([ 2., -1.,  0.], dtype=float64), 'f2': Array([0. , 0.5], dtype=float64)}
+original intercept: 1.0
+shrunk coef:   {'f1': Array([ 1.5, -0.5,  0. ], dtype=float64), 'f2': Array([0. , 0.5], dtype=float64)} - shrunk intercept:   1.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="setting-the-strength">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">Setting the strength</a><a class="headerlink" href="#setting-the-strength" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">strength</span></code> argument of the methods above, and the <code class="docutils literal notranslate"><span class="pre">regularizer_strength</span></code> of a model, accept the same values.</p>
+<section id="one-strength-for-all-the-parameters">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">One strength for all the parameters</a><a class="headerlink" href="#one-strength-for-all-the-parameters" title="Link to this heading">#</a></h3>
+<p>Every regularizer accepts a scalar, which is applied to all the penalized parameters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">params</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ridge:      "</span><span class="p">,</span> <span class="n">ridge</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">params</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lasso:      "</span><span class="p">,</span> <span class="n">lasso</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">params</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GroupLasso: "</span><span class="p">,</span> <span class="n">group_lasso</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">params</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ridge:       0.25
+Lasso:       0.5
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>GroupLasso:  0.5
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.ElasticNet.html#nemos.regularizer.ElasticNet" title="nemos.regularizer.ElasticNet"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">ElasticNet</span></code></span></a> has two hyperparameters, the strength <span class="math notranslate nohighlight">\(\alpha\)</span> and the ratio <span class="math notranslate nohighlight">\(\lambda\)</span> that splits it between the <span class="math notranslate nohighlight">\(\ell_1\)</span> and the <span class="math notranslate nohighlight">\(\ell_2\)</span> norm, so it takes the pair <code class="docutils literal notranslate"><span class="pre">(strength,</span> <span class="pre">ratio)</span></code>. The ratio must be in <span class="math notranslate nohighlight">\((0, 1]\)</span>: at <span class="math notranslate nohighlight">\(\lambda = 1\)</span> the penalty is the Lasso, and smaller values move it towards the Ridge.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"ratio 0.5: "</span><span class="p">,</span> <span class="n">elastic_net</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))(</span><span class="n">params</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ratio 1.0: "</span><span class="p">,</span> <span class="n">elastic_net</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))(</span><span class="n">params</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lasso:     "</span><span class="p">,</span> <span class="n">lasso</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)(</span><span class="n">params</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ratio 0.5:  0.37500000000000006
+ratio 1.0:  0.5
+Lasso:      0.5
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fine-grained-strengths">
+<h3><a class="toc-backref" href="#id25" role="doc-backlink">Fine-grained strengths</a><a class="headerlink" href="#fine-grained-strengths" title="Link to this heading">#</a></h3>
+<p>Beyond a scalar, each class accepts a strength with more structure, and what that structure is depends on what the penalty acts on.</p>
+<section id="ridge-and-lasso-matching-the-parameters">
+<h4>Ridge and Lasso: matching the parameters<a class="headerlink" href="#ridge-and-lasso-matching-the-parameters" title="Link to this heading">#</a></h4>
+<p>The strength can be an array with one entry per coefficient, or a pytree matching the parameters, with a scalar or an array on each leaf. A strength of zero leaves a coefficient unpenalized. The <a class="reference internal" href="../how_to_guide/finegrained_regularization.html#finegrained-regularization"><span class="std std-ref">per-parameter strengths guide</span></a> covers the accepted forms, including the dictionaries that match a pytree of predictors.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">ridge</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]))(</span><span class="n">params</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ridge</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">beta_tree_true</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="p">{</span><span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})(</span><span class="n">beta_tree_true</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.1
+0.375
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="elastic-net-matching-the-parameters-twice">
+<h4>Elastic Net: matching the parameters, twice<a class="headerlink" href="#elastic-net-matching-the-parameters-twice" title="Link to this heading">#</a></h4>
+<p>Both hyperparameters take the forms above, each one on its own.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># one strength per coefficient, one ratio for all of them</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="n">elastic_net</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span>
+        <span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="p">(</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="p">)(</span><span class="n">params</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c1"># one strength and one ratio per leaf of the parameter tree</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="n">elastic_net</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span>
+        <span class="n">beta_tree_true</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="p">({</span><span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">},</span> <span class="p">{</span><span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})</span>
+    <span class="p">)(</span><span class="n">beta_tree_true</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1.65
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.775
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="group-lasso-one-entry-per-group">
+<h4>Group Lasso: one entry per group<a class="headerlink" href="#group-lasso-one-entry-per-group" title="Link to this heading">#</a></h4>
+<p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.GroupLasso.html#nemos.regularizer.GroupLasso" title="nemos.regularizer.GroupLasso"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GroupLasso</span></code></span></a> penalizes groups of coefficients, so the structure it accepts is an array with one entry per group, rather than one matching the parameters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">group_lasso</span><span class="o">.</span><span class="n">penalty_fn</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">]))(</span><span class="n">params</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Array(1.4, dtype=float64)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The proximal operator shrinks each group as a block, by a factor set by the norm of the group and by its own strength. With every coefficient equal to one, that factor is <code class="docutils literal notranslate"><span class="pre">max(1</span> <span class="pre">-</span> <span class="pre">strength,</span> <span class="pre">0)</span></code>: the first group, at <code class="docutils literal notranslate"><span class="pre">0.25</span></code>, keeps three quarters of its value, and the second, at <code class="docutils literal notranslate"><span class="pre">1.5</span></code>, is set to zero.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"mask, one row per group:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">group_lasso</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span>
+
+<span class="n">strength</span> <span class="o">=</span> <span class="n">jnp</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">])</span>
+<span class="n">group_prox</span> <span class="o">=</span> <span class="n">group_lasso</span><span class="o">.</span><span class="n">get_proximal_operator</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="n">strength</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"strength per group: "</span><span class="p">,</span> <span class="n">strength</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shrunk parameters:  "</span><span class="p">,</span> <span class="n">group_prox</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mask, one row per group:
+[[1. 0. 0. 1. 0.]
+ [0. 1. 1. 0. 1.]]
+strength per group:  [0.25 1.5 ]
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>shrunk parameters:   [0.75 0.   0.   0.75 0.  ]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The first row of the mask holds the coefficients <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">3</span></code>, and those keep three quarters of their value. The second row holds <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code> and <code class="docutils literal notranslate"><span class="pre">4</span></code>, and those are the zeros. The two groups are shrunk by different amounts, which is the point of a strength per group.</p>
+<p>A group may collect coefficients from several leaves of the mask, so the strength is one flat array rather than a structure matching the parameters.</p>
+</section>
+</section>
+</section>
+<section id="examples">
+<h2><a class="toc-backref" href="#id26" role="doc-backlink">Examples</a><a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="../examples.html?topic=regularization">See the examples in the Example Finder</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="observation_models.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Observation Models</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="solvers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Solvers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#available-regularizers">Available Regularizers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-usage">Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-a-model">In a model</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-its-own">On its own</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-your-own-fit">In your own fit</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-background">Background</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-penalized-objective">The penalized objective</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-penalty-of-each-class">The penalty of each class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-smooth-non-smooth">Smooth and non-smooth penalties</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-initialization">Initialization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-attributes">Attributes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#allowed-solvers-and-default-solver"><code class="docutils literal notranslate"><span class="pre">allowed_solvers</span></code> and <code class="docutils literal notranslate"><span class="pre">default_solver</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mask"><code class="docutils literal notranslate"><span class="pre">mask</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-methods">Methods</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penalty">Penalty</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-penalized-loss">Penalized loss</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proximal-operator">Proximal operator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solver-compatibility">Solver compatibility</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#regularizers-choosing-what-to-regularize">Choosing what to regularize</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-ridge-regularized-linear-regression">Example: ridge regularized linear regression</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#penalty-function">Penalty function</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Penalized loss</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Proximal operator</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-the-strength">Setting the strength</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-strength-for-all-the-parameters">One strength for all the parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fine-grained-strengths">Fine-grained strengths</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ridge-and-lasso-matching-the-parameters">Ridge and Lasso: matching the parameters</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#elastic-net-matching-the-parameters-twice">Elastic Net: matching the parameters, twice</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#group-lasso-one-entry-per-group">Group Lasso: one entry per group</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user_guide/regularizers.md.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+<footer class="footer" style="border-top: 1px solid #ccc; padding-top: 10px">
+  <div class="container">
+    <div id="credits" style="width: 50%; float: left">
+      <p>
+      &#169; Copyright 2024, <a href="https://www.simonsfoundation.org/people/edoardo-balzani/">nemos authors</a>.<br/>
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> and the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/">PyData Theme</a>.<br/>
+      </p>
+    </div>
+    <div id="version" style="color: #999; float: right; margin: 15px">v0.2.10</div>
+    </div>
+  </div>
+</footer>
+  </body>
+</html>
