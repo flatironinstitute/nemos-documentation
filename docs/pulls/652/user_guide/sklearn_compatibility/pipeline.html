@@ -688,7 +688,7 @@ In particular, we will learn:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/3f034c95f958278fe20ecfc29a565a2b1d5c36dc678e8c7cd0115560c5f29bec.png" src="../../_images/3f034c95f958278fe20ecfc29a565a2b1d5c36dc678e8c7cd0115560c5f29bec.png" />
+<img alt="../../_images/9238bc813f8a461d929ffdb5c58d3a0c9da738123d1849485279ae4804d6437f.png" src="../../_images/9238bc813f8a461d929ffdb5c58d3a0c9da738123d1849485279ae4804d6437f.png" />
 </div>
 </div>
 <section id="converting-nemos-basis-to-a-transformer">
@@ -1414,7 +1414,7 @@ a.param-doc-link::before {
 </style><body><div id="sk-container-id-1" tabindex="0" role="region" aria-label="Pipeline estimator diagram" class="sk-top-container sk-global"><div class="sk-text-repr-fallback"><pre>Pipeline(steps=[(&#x27;transformerbasis&#x27;,
                  Transformer(RaisedCosineLinearEval(n_basis_funcs=6, width=2.0, bounds=(0.0, 1.0), fill_value=nan))),
                 (&#x27;glm&#x27;,
-                 GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fdfb72725c0&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5, solver_kwargs={&#x27;maxiter&#x27;: 50}, solver_name=&#x27;Newton&#x27;))])</pre><b>In a Jupyter environment, please rerun this cell to show the HTML representation or trust the notebook. <br />On GitHub, the HTML representation is unable to render, please try loading this page with nbviewer.org.</b></div><div class="sk-container" hidden><div class="sk-item sk-dashed-wrapped"><div class="sk-label-container"><div class="sk-label fitted sk-toggleable"><details class="sk-toggleable" ><summary class="sk-toggleable__label fitted"><span class="sk-toggleable__label-content"><span class="sk-toggleable__label-name"><span>Pipeline</span></span><span><a class="sk-estimator-doc-link fitted" rel="noreferrer" target="_blank" href="https://scikit-learn.org/1.10/modules/generated/sklearn.pipeline.Pipeline.html">?<span>Documentation for Pipeline</span></a><span class="sk-estimator-doc-link fitted">i<span>Fitted</span></span></span></span></summary><div class="sk-toggleable__content fitted" data-param-prefix="">
+                 GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fd37137d080&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5, solver_kwargs={&#x27;maxiter&#x27;: 50}, solver_name=&#x27;Newton&#x27;))])</pre><b>In a Jupyter environment, please rerun this cell to show the HTML representation or trust the notebook. <br />On GitHub, the HTML representation is unable to render, please try loading this page with nbviewer.org.</b></div><div class="sk-container" hidden><div class="sk-item sk-dashed-wrapped"><div class="sk-label-container"><div class="sk-label fitted sk-toggleable"><details class="sk-toggleable" ><summary class="sk-toggleable__label fitted"><span class="sk-toggleable__label-content"><span class="sk-toggleable__label-name"><span>Pipeline</span></span><span><a class="sk-estimator-doc-link fitted" rel="noreferrer" target="_blank" href="https://scikit-learn.org/1.10/modules/generated/sklearn.pipeline.Pipeline.html">?<span>Documentation for Pipeline</span></a><span class="sk-estimator-doc-link fitted">i<span>Fitted</span></span></span></span></summary><div class="sk-toggleable__content fitted" data-param-prefix="">
         <div class="estimator-table">
             <details>
                 <summary>Parameters</summary>
@@ -1594,7 +1594,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7fdfb72725c0&gt;</td>
+            <td class="value">&lt;function exp...x7fd37137d080&gt;</td>
         </tr>
     
 
@@ -1691,7 +1691,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">coef_</td>
            <td class="fitted-att-type">ArrayImpl[float64](6,)</td>
-           <td>Array([-0.210...dtype=float64)</td>
+           <td>Array([-0.187...dtype=float64)</td>
 
 
        </tr>
@@ -1709,7 +1709,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">intercept_</td>
            <td class="fitted-att-type">ArrayImpl[float64](1,)</td>
-           <td>Array([1.2030...dtype=float64)</td>
+           <td>Array([1.1741...dtype=float64)</td>
 
 
        </tr>
@@ -1979,7 +1979,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/f5cf38c9c063b9643a751f330d8159f35f45a9688d6540153718eb25a95f086b.png" src="../../_images/f5cf38c9c063b9643a751f330d8159f35f45a9688d6540153718eb25a95f086b.png" />
+<img alt="../../_images/a17901a106481f867262a8645ce44789b0a8486c2c1c00fbb4bbb9c555e5528c.png" src="../../_images/a17901a106481f867262a8645ce44789b0a8486c2c1c00fbb4bbb9c555e5528c.png" />
 </div>
 </div>
 <p>The current model captures the bimodal distribution of responses, appropriately picking out the peaks. However, it doesn’t do a good job capturing the actual firing rate: the peaks are too low and the valleys are not low enough. This might be because of our choice of basis and/or regularizer strength, so let’s see if tuning those parameters results in a better fit! We could do this manually, but doing this with the sklearn pipeline will make everything much easier!</p>
@@ -2816,7 +2816,7 @@ a.param-doc-link::before {
              estimator=Pipeline(steps=[(&#x27;transformerbasis&#x27;,
                                         Transformer(RaisedCosineLinearEval(n_basis_funcs=8, width=2.0, bounds=(0.0, 1.0), fill_value=nan))),
                                        (&#x27;glm&#x27;,
-                                        GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fdfb72725c0&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5, solver_kwargs={&#x27;maxiter&#x27;: 50}, solver_name=&#x27;Newton&#x27;))]),
+                                        GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fd37137d080&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5, solver_kwargs={&#x27;maxiter&#x27;: 50}, solver_name=&#x27;Newton&#x27;))]),
              param_grid={&#x27;glm__regularizer_strength&#x27;: (0.1, 0.01, 0.001, 1e-06),
                          &#x27;transformerbasis__n_basis_funcs&#x27;: (3, 5, 10, 20,
                                                              100)})</pre><b>In a Jupyter environment, please rerun this cell to show the HTML representation or trust the notebook. <br />On GitHub, the HTML representation is unable to render, please try loading this page with nbviewer.org.</b></div><div class="sk-container" hidden><div class="sk-item sk-dashed-wrapped"><div class="sk-label-container"><div class="sk-label fitted sk-toggleable"><details class="sk-toggleable" ><summary class="sk-toggleable__label fitted"><span class="sk-toggleable__label-content"><span class="sk-toggleable__label-name"><span>GridSearchCV</span></span><span><a class="sk-estimator-doc-link fitted" rel="noreferrer" target="_blank" href="https://scikit-learn.org/1.10/modules/generated/sklearn.model_selection.GridSearchCV.html">?<span>Documentation for GridSearchCV</span></a><span class="sk-estimator-doc-link fitted">i<span>Fitted</span></span></span></span></summary><div class="sk-toggleable__content fitted" data-param-prefix="">
@@ -3071,7 +3071,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">int64</td>
-           <td>np.int64(12)</td>
+           <td>np.int64(17)</td>
 
 
        </tr>
@@ -3089,7 +3089,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">dict</td>
-           <td>{&#x27;gl...th&#x27;: 0.001, &#x27;tr...cs&#x27;: 10}</td>
+           <td>{&#x27;gl...th&#x27;: 1e-06, &#x27;tr...cs&#x27;: 10}</td>
 
 
        </tr>
@@ -3107,7 +3107,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">float64</td>
-           <td>-1.933</td>
+           <td>-1.931</td>
 
 
        </tr>
@@ -3125,7 +3125,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">dict</td>
-           <td>{&#x27;me...me&#x27;: array([0.8791..., 0.77901874]), &#x27;me...me&#x27;: array([0.3405..., 0.00988336]), &#x27;me...re&#x27;: array([-2.770... -2.00482396]), &#x27;pa...th&#x27;: masked_array(...l_value=1e+20), ...}</td>
+           <td>{&#x27;me...me&#x27;: array([0.6986..., 0.41184144]), &#x27;me...me&#x27;: array([0.3901..., 0.00859218]), &#x27;me...re&#x27;: array([-2.788... -2.01815669]), &#x27;pa...th&#x27;: masked_array(...l_value=1e+20), ...}</td>
 
 
        </tr>
@@ -3179,7 +3179,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">float</td>
-           <td>1.236</td>
+           <td>1.119</td>
 
 
        </tr>
@@ -3296,7 +3296,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7fdfb72725c0&gt;</td>
+            <td class="value">&lt;function exp...x7fd37137d080&gt;</td>
         </tr>
     
 
@@ -3318,7 +3318,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">regularizer_strength</td>
-            <td class="value">0.001</td>
+            <td class="value">1e-06</td>
         </tr>
     
 
@@ -3393,7 +3393,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">coef_</td>
            <td class="fitted-att-type">ArrayImpl[float64](10,)</td>
-           <td>Array([-1.241...dtype=float64)</td>
+           <td>Array([0.0874...dtype=float64)</td>
 
 
        </tr>
@@ -3411,7 +3411,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">intercept_</td>
            <td class="fitted-att-type">ArrayImpl[float64](1,)</td>
-           <td>Array([0.1296...dtype=float64)</td>
+           <td>Array([-3.167...dtype=float64)</td>
 
 
        </tr>
@@ -3729,7 +3729,7 @@ we can see how this cross-validation will look like in a manual loop.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/b336a845df175e85c269fd054454e6b04324142ad779bdcb9a1a935c544e7f9c.png" src="../../_images/b336a845df175e85c269fd054454e6b04324142ad779bdcb9a1a935c544e7f9c.png" />
+<img alt="../../_images/055222d719fbf055083af83c975e05cbd407dcf74d36fdec5702cccaa56c2c58.png" src="../../_images/055222d719fbf055083af83c975e05cbd407dcf74d36fdec5702cccaa56c2c58.png" />
 </div>
 </div>
 <p>The plot displays the model’s log-likelihood for each parameter combination in the grid. The parameter combination with the highest score, which is the one selected by the procedure, is highlighted with a blue rectangle. We can thus see that we need 10 or more basis functions, and that all of the tested regularization strengths agree with each other. In general, we want the fewest number of basis functions required to get a good fit, so we’ll choose 10 here.</p>
@@ -3768,7 +3768,7 @@ we can see how this cross-validation will look like in a manual loop.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/799350c888728fbeed64bbf2074271f1ed5e334594b30cde1a559be6f53bc01d.png" src="../../_images/799350c888728fbeed64bbf2074271f1ed5e334594b30cde1a559be6f53bc01d.png" />
+<img alt="../../_images/de254bb9f54d1ecdfb03367ee6a13daed3722cda4d07040366ee900f21b4fd6e.png" src="../../_images/de254bb9f54d1ecdfb03367ee6a13daed3722cda4d07040366ee900f21b4fd6e.png" />
 </div>
 </div>
 <div class="cell tag_hide-input docutils container">
@@ -4514,7 +4514,7 @@ a.param-doc-link::before {
              estimator=Pipeline(steps=[(&#x27;transformerbasis&#x27;,
                                         Transformer(RaisedCosineLinearEval(n_basis_funcs=8, width=2.0, bounds=(0.0, 1.0), fill_value=nan))),
                                        (&#x27;glm&#x27;,
-                                        GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fdfb72725c0&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5,...
+                                        GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fd37137d080&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5,...
                          &#x27;transformerbasis__basis&#x27;: (RaisedCosineLinearEval(bounds=(0.0, 1.0), n_basis_funcs=5),
                                                      RaisedCosineLinearEval(bounds=(0.0, 1.0), n_basis_funcs=10),
                                                      RaisedCosineLogEval(bounds=(0.0, 1.0), n_basis_funcs=5, time_scaling=50.0),
@@ -4772,7 +4772,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">int64</td>
-           <td>np.int64(13)</td>
+           <td>np.int64(19)</td>
 
 
        </tr>
@@ -4790,7 +4790,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">dict</td>
-           <td>{&#x27;gl...th&#x27;: 0.001, &#x27;tr...is&#x27;: RaisedCosineL...ill_value=nan)}</td>
+           <td>{&#x27;gl...th&#x27;: 1e-06, &#x27;tr...is&#x27;: RaisedCosineL...ill_value=nan)}</td>
 
 
        </tr>
@@ -4808,7 +4808,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">float64</td>
-           <td>-1.933</td>
+           <td>-1.931</td>
 
 
        </tr>
@@ -4826,7 +4826,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">dict</td>
-           <td>{&#x27;me...me&#x27;: array([0.5474..., 0.59127264]), &#x27;me...me&#x27;: array([0.0096..., 0.0175034 ]), &#x27;me...re&#x27;: array([-2.659... -1.9424875 ]), &#x27;pa...th&#x27;: masked_array(...l_value=1e+20), ...}</td>
+           <td>{&#x27;me...me&#x27;: array([0.3318..., 0.36620464]), &#x27;me...me&#x27;: array([0.0061..., 0.01182556]), &#x27;me...re&#x27;: array([-2.662... -1.94599196]), &#x27;pa...th&#x27;: masked_array(...l_value=1e+20), ...}</td>
 
 
        </tr>
@@ -4880,7 +4880,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">float</td>
-           <td>0.5746</td>
+           <td>0.3599</td>
 
 
        </tr>
@@ -4997,7 +4997,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7fdfb72725c0&gt;</td>
+            <td class="value">&lt;function exp...x7fd37137d080&gt;</td>
         </tr>
     
 
@@ -5019,7 +5019,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">regularizer_strength</td>
-            <td class="value">0.001</td>
+            <td class="value">1e-06</td>
         </tr>
     
 
@@ -5094,7 +5094,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">coef_</td>
            <td class="fitted-att-type">ArrayImpl[float64](10,)</td>
-           <td>Array([-1.241...dtype=float64)</td>
+           <td>Array([0.0874...dtype=float64)</td>
 
 
        </tr>
@@ -5112,7 +5112,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">intercept_</td>
            <td class="fitted-att-type">ArrayImpl[float64](1,)</td>
-           <td>Array([0.1296...dtype=float64)</td>
+           <td>Array([-3.167...dtype=float64)</td>
 
 
        </tr>
@@ -5369,7 +5369,7 @@ forceTheme('sk-container-id-3');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/e85b8dd205f577a89ae3acd97cb8be6b612eea3431110e021e7463166d2999cb.png" src="../../_images/e85b8dd205f577a89ae3acd97cb8be6b612eea3431110e021e7463166d2999cb.png" />
+<img alt="../../_images/17d69cbaaa7bc06a49a26859a9043fe62d5831239bfcaf573d65ec8deaffad4d.png" src="../../_images/17d69cbaaa7bc06a49a26859a9043fe62d5831239bfcaf573d65ec8deaffad4d.png" />
 </div>
 </div>
 <p>As shown in the table, the model with the highest score, highlighted in blue, used a RaisedCosineLinearEval basis (as used above), which appears to be a suitable choice for our toy data.
@@ -5404,7 +5404,7 @@ We can confirm that by plotting the firing rate predictions:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/799350c888728fbeed64bbf2074271f1ed5e334594b30cde1a559be6f53bc01d.png" src="../../_images/799350c888728fbeed64bbf2074271f1ed5e334594b30cde1a559be6f53bc01d.png" />
+<img alt="../../_images/de254bb9f54d1ecdfb03367ee6a13daed3722cda4d07040366ee900f21b4fd6e.png" src="../../_images/de254bb9f54d1ecdfb03367ee6a13daed3722cda4d07040366ee900f21b4fd6e.png" />
 </div>
 </div>
 <p>The plot confirms that the firing rate distribution is accurately captured by our model predictions.</p>
@@ -6133,7 +6133,7 @@ a.param-doc-link::before {
              estimator=Pipeline(steps=[(&#x27;transformerbasis&#x27;,
                                         Transformer(RaisedCosineLinearEval(n_basis_funcs=8, width=2.0, bounds=(0.0, 1.0), fill_value=nan))),
                                        (&#x27;glm&#x27;,
-                                        GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fdfb72725c0&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5,...
+                                        GLM(fix_params={&#x27;coef&#x27;: None, &#x27;intercept&#x27;: None}, inverse_link_function=&lt;function exp at 0x7fd37137d080&gt;, observation_model=PoissonObservations(), regularizer=Ridge(), regularizer_strength=0.5,...
                                                      RaisedCosineLinearEval(bounds=(0.0, 1.0), n_basis_funcs=10),
                                                      RaisedCosineLogEval(bounds=(0.0, 1.0), n_basis_funcs=5, time_scaling=50.0),
                                                      RaisedCosineLogEval(bounds=(0.0, 1.0), n_basis_funcs=10, time_scaling=50.0),
@@ -6391,7 +6391,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">int64</td>
-           <td>np.int64(13)</td>
+           <td>np.int64(19)</td>
 
 
        </tr>
@@ -6409,7 +6409,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">dict</td>
-           <td>{&#x27;gl...th&#x27;: 0.001, &#x27;tr...is&#x27;: RaisedCosineL...ill_value=nan)}</td>
+           <td>{&#x27;gl...th&#x27;: 1e-06, &#x27;tr...is&#x27;: RaisedCosineL...ill_value=nan)}</td>
 
 
        </tr>
@@ -6427,7 +6427,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">float64</td>
-           <td>0.3046</td>
+           <td>0.3129</td>
 
 
        </tr>
@@ -6445,7 +6445,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">dict</td>
-           <td>{&#x27;me...me&#x27;: array([0.5592..., 0.58116126]), &#x27;me...me&#x27;: array([0.0462..., 0.01481767]), &#x27;me...re&#x27;: array([0.0440..., 0.30125565]), &#x27;pa...th&#x27;: masked_array(...l_value=1e+20), ...}</td>
+           <td>{&#x27;me...me&#x27;: array([0.3465..., 0.35161376]), &#x27;me...me&#x27;: array([0.0359..., 0.01011567]), &#x27;me...re&#x27;: array([0.0535..., 0.30752949]), &#x27;pa...th&#x27;: masked_array(...l_value=1e+20), ...}</td>
 
 
        </tr>
@@ -6499,7 +6499,7 @@ a.param-doc-link::before {
         </a>
     </td>
            <td class="fitted-att-type">float</td>
-           <td>0.6229</td>
+           <td>0.3659</td>
 
 
        </tr>
@@ -6616,7 +6616,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7fdfb72725c0&gt;</td>
+            <td class="value">&lt;function exp...x7fd37137d080&gt;</td>
         </tr>
     
 
@@ -6638,7 +6638,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">regularizer_strength</td>
-            <td class="value">0.001</td>
+            <td class="value">1e-06</td>
         </tr>
     
 
@@ -6713,7 +6713,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">coef_</td>
            <td class="fitted-att-type">ArrayImpl[float64](10,)</td>
-           <td>Array([-1.241...dtype=float64)</td>
+           <td>Array([0.0874...dtype=float64)</td>
 
 
        </tr>
@@ -6731,7 +6731,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">intercept_</td>
            <td class="fitted-att-type">ArrayImpl[float64](1,)</td>
-           <td>Array([0.1296...dtype=float64)</td>
+           <td>Array([-3.167...dtype=float64)</td>
 
 
        </tr>
@@ -6989,7 +6989,7 @@ forceTheme('sk-container-id-4');</script></body></div></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../../_images/0c7ae5f9e7966259a919ca386b3bf6d600f42bd3d26932cb26cd152e91a4e84c.png" src="../../_images/0c7ae5f9e7966259a919ca386b3bf6d600f42bd3d26932cb26cd152e91a4e84c.png" />
+<img alt="../../_images/908515cd29dcbc7b699d9075a2ef55bf90fc89c32e2da8d6612ed3e7262c381b.png" src="../../_images/908515cd29dcbc7b699d9075a2ef55bf90fc89c32e2da8d6612ed3e7262c381b.png" />
 </div>
 </div>
 <p>As you can see, the results with pseudo-R2 agree with those of the negative log-likelihood. Note that this new metric is normalized between 0 and 1, with a higher score indicating better performance.</p>
