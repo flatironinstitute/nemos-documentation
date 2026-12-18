@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Stochastic optimization basics &#8212; nemos 0.2.10.dev660 documentation</title>
+    <title>Stochastic optimization basics &#8212; nemos 0.2.10.dev614 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6bac1da4"></script>
+    <script src="../_static/documentation_options.js?v=72c3309e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -139,8 +139,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev660 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev660 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev614 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev614 documentation - Home"/>
   
   
 </a></div>
@@ -450,6 +450,16 @@
 <li class="toctree-l2"><a class="reference internal" href="variable_selection_group_lasso.html">Selecting Covariates via Group Lasso</a></li>
 </ul>
 </details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scoring and Model Comparison</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="null_model_log_likelihood.html">Compute the Null-Model Log-Likelihood</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="log_likelihood_bits_per_spike.html">Compute the Log-Likelihood in Bits per Spike</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="compute_aic.html">Compute the AIC</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scoring and Model Comparison</span></p>
 <ul class="nav bd-sidenav">
@@ -1512,7 +1522,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7f052a1f4c20&gt;</td>
+            <td class="value">&lt;function exp...x7f6fd0254d60&gt;</td>
         </tr>
     
 
@@ -1638,7 +1648,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">intercept_</td>
            <td class="fitted-att-type">ArrayImpl[float64](10,)</td>
-           <td>Array([-1.653...dtype=float64)</td>
+           <td>Array([-1.654...dtype=float64)</td>
 
 
        </tr>
@@ -1893,7 +1903,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Log index (~batch index)', ylabel='Loss value'&gt;
 </pre></div>
 </div>
-<img alt="../_images/d6ee311ef4d344e92fec05f74abe292280e0f1a4250ef0c01c3b3885a53454b3.png" src="../_images/d6ee311ef4d344e92fec05f74abe292280e0f1a4250ef0c01c3b3885a53454b3.png" />
+<img alt="../_images/f75ad16ae2ed400b93cef711e61effcc12a23ab95238432a9dfdf58b8e85ae2a.png" src="../_images/f75ad16ae2ed400b93cef711e61effcc12a23ab95238432a9dfdf58b8e85ae2a.png" />
 </div>
 </div>
 <p>The loss is still dropping at the end of the run, so the model hasn’t converged yet.</p>
@@ -1919,7 +1929,7 @@ forceTheme('sk-container-id-1');</script></body></div></div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: xlabel='Log index (~batch index)', ylabel='Loss value'&gt;
 </pre></div>
 </div>
-<img alt="../_images/886e4af115c390d84cf41024dde4eba33ff8638ae0a0202f9bafa627d5b7ad92.png" src="../_images/886e4af115c390d84cf41024dde4eba33ff8638ae0a0202f9bafa627d5b7ad92.png" />
+<img alt="../_images/bafaee4ff1022666104e81b67b1b37ed42a91de205f7eed056c50d223321e428.png" src="../_images/bafaee4ff1022666104e81b67b1b37ed42a91de205f7eed056c50d223321e428.png" />
 </div>
 </div>
 <p>We’re getting closer, but still need some training.</p>

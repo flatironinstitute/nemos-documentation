@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Fine-Grained Regularization &#8212; nemos 0.2.10.dev660 documentation</title>
+    <title>Fine-Grained Regularization &#8212; nemos 0.2.10.dev614 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6bac1da4"></script>
+    <script src="../_static/documentation_options.js?v=72c3309e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -139,8 +139,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev660 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev660 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev614 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev614 documentation - Home"/>
   
   
 </a></div>
@@ -461,6 +461,16 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="compute_aic.html">Compute the AIC</a></li>
 </ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scoring and Model Comparison</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="null_model_log_likelihood.html">Compute the Null-Model Log-Likelihood</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="log_likelihood_bits_per_spike.html">Compute the Log-Likelihood in Bits per Spike</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="compute_aic.html">Compute the AIC</a></li>
+</ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Feature Engineering</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="define_a_custom_basis.html">How to Define A Custom Basis Class</a></li>
@@ -576,14 +586,6 @@
     <span class="s2">"ignore"</span><span class="p">,</span>
     <span class="n">message</span><span class="o">=</span><span class="s2">"Ignoring cached namespace 'core'"</span><span class="p">,</span>
     <span class="n">category</span><span class="o">=</span><span class="ne">UserWarning</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span>
-    <span class="s2">"ignore"</span><span class="p">,</span>
-    <span class="n">message</span><span class="o">=</span><span class="p">(</span>
-        <span class="s2">"invalid value encountered in div "</span>
-    <span class="p">),</span>
-    <span class="n">category</span><span class="o">=</span><span class="ne">RuntimeWarning</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -1373,7 +1375,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7fab33f4fa60&gt;</td>
+            <td class="value">&lt;function exp...x7fc54832f600&gt;</td>
         </tr>
     
 
@@ -2463,7 +2465,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7fab33f4fa60&gt;</td>
+            <td class="value">&lt;function exp...x7fc54832f600&gt;</td>
         </tr>
     
 
@@ -2560,7 +2562,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">coef_</td>
            <td class="fitted-att-type">dict</td>
-           <td>{&#x27;f1&#x27;: Array([0.6948...dtype=float32), &#x27;f2&#x27;: Array([0.1383...dtype=float32)}</td>
+           <td>{&#x27;f1&#x27;: Array([0.6949...dtype=float32), &#x27;f2&#x27;: Array([0.1382...dtype=float32)}</td>
 
 
        </tr>
@@ -2578,7 +2580,7 @@ a.param-doc-link::before {
        <tr class="default">
            <td class="param">intercept_</td>
            <td class="fitted-att-type">ArrayImpl[float32](1,)</td>
-           <td>Array([1.1371...dtype=float32)</td>
+           <td>Array([1.1370...dtype=float32)</td>
 
 
        </tr>
@@ -2817,7 +2819,7 @@ forceTheme('sk-container-id-2');</script></body></div></div>
 </section>
 <section id="one-strength-per-neuron">
 <h2>One strength per neuron<a class="headerlink" href="#one-strength-per-neuron" title="Link to this heading">#</a></h2>
-<p>A <a class="reference internal" href="../api/generated/glm/nemos.glm.PopulationGLM.html#nemos.glm.PopulationGLM" title="nemos.glm.PopulationGLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">PopulationGLM</span></code></span></a> fits one set of coefficients per neuron, and each leaf of the strength takes one entry per neuron along its last axis:</p>
+<p>A <a class="reference internal" href="../api/generated/glm/nemos.glm.PopulationGLM.html#nemos.glm.PopulationGLM" title="nemos.glm.PopulationGLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">PopulationGLM</span></code></span></a> fits one set of coefficients per neuron, so each leaf of the coefficients has shape <code class="docutils literal notranslate"><span class="pre">(n_features,</span> <span class="pre">n_neurons)</span></code>. Each leaf of the strength is either a scalar, shared by all coefficients and neurons, or an array of that same shape:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># we'll create a second neuron with twice the amount of spikes</span>
@@ -3564,7 +3566,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7fab33f4fa60&gt;</td>
+            <td class="value">&lt;function exp...x7fc54832f600&gt;</td>
         </tr>
     
 

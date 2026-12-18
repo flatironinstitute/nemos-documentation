@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Regularizers &#8212; nemos 0.2.10.dev660 documentation</title>
+    <title>Regularizers &#8212; nemos 0.2.10.dev614 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6bac1da4"></script>
+    <script src="../_static/documentation_options.js?v=72c3309e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev660 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev660 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev614 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev614 documentation - Home"/>
   
   
 </a></div>
@@ -569,6 +569,8 @@
 <section class="tex2jax_ignore mathjax_ignore" id="regularizers-overview">
 <span id="regularizers"></span><h1>Regularizers<a class="headerlink" href="#regularizers-overview" title="Link to this heading">#</a></h1>
 <p>A <code class="docutils literal notranslate"><span class="pre">Regularizer</span></code> object implements the machinery for penalizing a loss function and for supporting non-smooth optimization.</p>
+<img alt="A regularizer takes the parameters, the loss and the strength, and returns the penalty, the penalized loss, the proximal operator of the penalty, and the solvers it allows." class="only-light" src="../_images/regularizer_scheme.svg" />
+<img alt="A regularizer takes the parameters, the loss and the strength, and returns the penalty, the penalized loss, the proximal operator of the penalty, and the solvers it allows." class="only-dark" src="../_images/regularizer_scheme_dark.svg" />
 <p>Models such as <a class="reference internal" href="../api/generated/glm/nemos.glm.GLM.html#nemos.glm.GLM" title="nemos.glm.GLM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLM</span></code></span></a> and <a class="reference internal" href="../api/generated/glm_hmm/nemos.glm_hmm.GLMHMM.html#nemos.glm_hmm.GLMHMM" title="nemos.glm_hmm.GLMHMM"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GLMHMM</span></code></span></a> store one such object as an attribute and use it to define their penalized loss. You can access it directly as <code class="docutils literal notranslate"><span class="pre">model.regularizer</span></code>.</p>
 <p>The rest of this page is organized as follows:</p>
 <ul class="simple">
@@ -646,17 +648,17 @@
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.Lasso.html#nemos.regularizer.Lasso" title="nemos.regularizer.Lasso"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">Lasso</span></code></span></a></p></td>
 <td><p><span class="math notranslate nohighlight">\(\ell_1\)</span> norm</p></td>
 <td><p><a class="reference external" href="../examples.html?regularizer=Lasso">sparsity</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ProximalLBFGS</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.ElasticNet.html#nemos.regularizer.ElasticNet" title="nemos.regularizer.ElasticNet"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">ElasticNet</span></code></span></a></p></td>
 <td><p>weighted sum of the two</p></td>
 <td><p><a class="reference external" href="../examples.html?regularizer=ElasticNet">shrinkage and sparsity</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ProximalLBFGS</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/generated/regularizer/nemos.regularizer.GroupLasso.html#nemos.regularizer.GroupLasso" title="nemos.regularizer.GroupLasso"><span class="xref myst py py-class"><code class="docutils literal notranslate"><span class="pre">GroupLasso</span></code></span></a></p></td>
 <td><p><span class="math notranslate nohighlight">\(\ell_2\)</span> norm of each group of coefficients</p></td>
 <td><p><a class="reference external" href="../examples.html?regularizer=GroupLasso">group sparsity</a></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ProximalGradient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ProximalLBFGS</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1397,7 +1399,7 @@ a.param-doc-link::before {
                           this.parentElement.nextElementSibling)"
             ></button></td>
             <td class="param">inverse_link_function</td>
-            <td class="value">&lt;function exp...x7f6d94f440e0&gt;</td>
+            <td class="value">&lt;function exp...x7f7625f40180&gt;</td>
         </tr>
     
 

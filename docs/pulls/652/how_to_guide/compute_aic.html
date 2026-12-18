@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compute the AIC &#8212; nemos 0.2.10.dev660 documentation</title>
+    <title>Compute the AIC &#8212; nemos 0.2.10.dev614 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6bac1da4"></script>
+    <script src="../_static/documentation_options.js?v=72c3309e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -141,8 +141,8 @@
     
     
     
-    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev660 documentation - Home"/>
-    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev660 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_Full.svg" class="logo__image only-light" alt="nemos 0.2.10.dev614 documentation - Home"/>
+    <img src="../_static/NeMoS_Logo_CMYK_White.svg" class="logo__image only-dark pst-js-only" alt="nemos 0.2.10.dev614 documentation - Home"/>
   
   
 </a></div>
@@ -463,6 +463,16 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Compute the AIC</a></li>
 </ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scoring and Model Comparison</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="null_model_log_likelihood.html">Compute the Null-Model Log-Likelihood</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="log_likelihood_bits_per_spike.html">Compute the Log-Likelihood in Bits per Spike</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Compute the AIC</a></li>
+</ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Feature Engineering</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="define_a_custom_basis.html">How to Define A Custom Basis Class</a></li>
@@ -567,7 +577,7 @@
 <li><p>A GLM estimates the mean through the coefficients and the intercept.</p></li>
 <li><p>Some observation models have one extra parameter besides the mean: <code class="docutils literal notranslate"><span class="pre">scale</span></code> for the Gamma and the Gaussian, <code class="docutils literal notranslate"><span class="pre">dispersion</span></code> for the Negative Binomial. The Poisson, the Bernoulli and the Categorical have none. When the GLM fits the extra parameter, it counts in <span class="math notranslate nohighlight">\(k\)</span>: the scale is estimated after the fit from the residuals, the dispersion jointly with the mean.</p></li>
 </ul>
-<p>Each example below computes the log-likelihood twice, once from the <a class="reference internal" href="../user_guide/observation_models.html"><span class="std std-doc">observation model</span></a> and once from the model. The first way is pedagogical: it shows how the log-likelihood is computed from the observations, the mean (the output of <code class="docutils literal notranslate"><span class="pre">predict</span></code>), and the extra parameters of the observation model.</p>
+<p>Each example below computes the log-likelihood twice, once from the <a class="reference internal" href="../user_guide/observation_models.html"><span class="std std-doc">observation model</span></a> and once from the model. The goal of the first way is pedagogical: it shows how the log-likelihood is computed from the observations, the mean (the output of <code class="docutils literal notranslate"><span class="pre">predict</span></code>), and the extra parameters of the observation model. In practice, you are encouraged to use the model.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
@@ -620,7 +630,7 @@ model.score: -1034.2773
 </section>
 <section id="gamma-glm">
 <h2>Gamma GLM<a class="headerlink" href="#gamma-glm" title="Link to this heading">#</a></h2>
-<p>The Gamma estimates its scale from the residuals of the fitted mean, so it is a parameter of its own and <span class="math notranslate nohighlight">\(k\)</span> gains one. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.estimate_scale" title="nemos.observation_models.Observations.estimate_scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_scale()</span></code></a> is the call the fit makes internally: it takes the residual degrees of freedom, the number of samples minus the number of mean parameters, and returns the same value as <code class="docutils literal notranslate"><span class="pre">scale_</span></code>.</p>
+<p>The Gamma estimates its scale from the residuals of the fitted mean, so it is a parameter of its own and <span class="math notranslate nohighlight">\(k\)</span> increases by one. <a class="reference internal" href="../api/generated/observation_models/nemos.observation_models.Observations.html#nemos.observation_models.Observations.estimate_scale" title="nemos.observation_models.Observations.estimate_scale"><code class="xref py py-meth docutils literal notranslate"><span class="pre">estimate_scale()</span></code></a> is the call the fit makes internally: it takes the residual degrees of freedom, the number of samples minus the number of mean parameters, and returns the same value as <code class="docutils literal notranslate"><span class="pre">scale_</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">nmo</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">tuned_gamma</span><span class="p">(</span><span class="n">n_samples</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
@@ -638,8 +648,8 @@ model.score: -1034.2773
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>estimate_scale: 3.3568335
-model.scale_: [3.3568335]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>estimate_scale: 3.3569577
+model.scale_: [3.3569577]
 </pre></div>
 </div>
 </div>
@@ -655,8 +665,10 @@ model.scale_: [3.3568335]
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>observation model: 554.5959
-model.score: 554.5959
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>observation model: 554.59766
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>model.score: 554.59766
 </pre></div>
 </div>
 </div>
@@ -671,7 +683,7 @@ model.score: 554.5959
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AIC: -1089.1918
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AIC: -1089.1953
 </pre></div>
 </div>
 </div>
